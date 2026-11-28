@@ -39,11 +39,12 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
 
   const flagshipWedding = EVENT_SERVICES[0];
   const remainingServices = EVENT_SERVICES.slice(1);
+  const previewGallery = GALLERY_ITEMS.slice(0, 6);
 
   return (
     <div>
       {/* HERO SECTION — FIRST UPLOADED PHOTO FULLY SHOWN */}
-      <section className="relative min-h-[84vh] flex flex-col justify-center pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24 bg-[#080808] moroccan-lattice-dark overflow-hidden">
+      <section className="relative min-h-[82vh] flex flex-col justify-center pt-24 sm:pt-32 lg:pt-36 pb-14 lg:pb-24 bg-[#080808] moroccan-lattice-dark overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_35%,rgba(220,196,119,0.12),transparent_52%)]"
@@ -72,11 +73,11 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 </p>
               </Reveal>
 
-              <Reveal immediate delay={0.3} className="mt-8 flex flex-wrap items-center gap-4">
+              <Reveal immediate delay={0.3} className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => onNavigate('services')}
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[#DCC477] text-[#080808] text-sm font-semibold tracking-wide hover:bg-[#F3E5B9] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#DCC477] text-[#080808] text-sm font-semibold tracking-wide hover:bg-[#F3E5B9] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap w-full sm:w-auto"
                 >
                   <span>{copy.heroPrimaryCta}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -85,7 +86,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-3 px-7 py-4 border border-[#DCC477]/65 bg-[#11100D]/80 text-[#F5F2EB] text-sm font-medium tracking-wide hover:border-[#DCC477] hover:text-[#DCC477] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-3 px-7 py-4 border border-[#DCC477]/65 bg-[#11100D]/80 text-[#F5F2EB] text-sm font-medium tracking-wide hover:border-[#DCC477] hover:text-[#DCC477] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap w-full sm:w-auto"
                 >
                   <span>{copy.heroSecondaryCta}</span>
                 </button>
@@ -320,34 +321,34 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
             </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {GALLERY_ITEMS.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.06}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {previewGallery.map((item, idx) => (
+              <Reveal key={item.id} delay={idx * 0.05}>
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   className="group relative w-full h-full flex flex-col text-start bg-[#EFE8DA] border border-[#C7B795]/50 hover:border-[#8C702B] transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C702B]"
                 >
                   <div className="relative w-full overflow-hidden">
-                    <ImageCurtain delay={idx * 0.06}>
+                    <ImageCurtain delay={idx * 0.05}>
                       <MediaFrame
                         assetKey={item.assetKey}
                         lang={lang}
                         theme="ivory"
                         aspectClass="aspect-[4/3] w-full"
                         className="border-none transition-transform duration-700 group-hover:scale-[1.04]"
-                        priority
+                        priority={idx < 3}
                       />
                     </ImageCurtain>
                     <span
                       aria-hidden="true"
-                      className="absolute top-4 right-4 w-9 h-9 bg-[#080808]/80 text-[#DCC477] flex items-center justify-center group-hover:bg-[#DCC477] group-hover:text-[#080808] transition-colors"
+                      className="absolute top-3.5 right-3.5 rtl:right-auto rtl:left-3.5 w-9 h-9 bg-[#080808]/80 text-[#DCC477] flex items-center justify-center group-hover:bg-[#DCC477] group-hover:text-[#080808] transition-colors"
                     >
                       <Expand className="w-4 h-4" />
                     </span>
                   </div>
                   <div className="p-5 flex-1">
-                    <p className="font-display text-2xl text-[#171410] group-hover:text-[#8C702B] transition-colors">
+                    <p className="font-display text-xl sm:text-2xl text-[#171410] group-hover:text-[#8C702B] transition-colors">
                       {pickLang(lang, item.titleFr, item.titleEn, item.titleAr)}
                     </p>
                     <p className="mt-1.5 text-sm text-[#4B4337] leading-relaxed">
@@ -456,11 +457,11 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
             <p className="mt-5 text-base sm:text-lg text-[#4B4337] leading-relaxed max-w-2xl mx-auto">
               {copy.finalCtaText}
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[#171410] text-[#F5F2EB] text-sm font-semibold tracking-wide hover:bg-[#8C702B] transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#171410] text-[#F5F2EB] text-sm font-semibold tracking-wide hover:bg-[#8C702B] transition-all duration-200 hover:-translate-y-0.5 w-full sm:w-auto"
               >
                 <span>{copy.finalCtaButton}</span>
                 <ArrowIcon className="w-4 h-4" />
@@ -470,7 +471,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 border border-[#171410] text-[#171410] text-sm font-semibold tracking-wide hover:bg-[#171410] hover:text-[#F5F2EB] transition-colors"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#171410] text-[#171410] text-sm font-semibold tracking-wide hover:bg-[#171410] hover:text-[#F5F2EB] transition-colors w-full sm:w-auto"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{copy.finalCtaWhatsapp}</span>
@@ -481,7 +482,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
       </section>
 
       <GalleryLightbox
-        items={GALLERY_ITEMS}
+        items={previewGallery}
         activeIndex={lightboxIndex}
         lang={lang}
         onClose={() => setLightboxIndex(null)}

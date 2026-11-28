@@ -370,7 +370,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         type="text"
                         value={form.fullName}
                         onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
                       />
                       {errors.fullName && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.fullName}</p>
@@ -392,7 +392,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="06 00 00 00 00"
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
                       />
                       {errors.phone && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.phone}</p>
@@ -413,7 +413,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         dir="ltr"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
                       />
                       {errors.email && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.email}</p>
@@ -432,7 +432,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                       <select
                         value={form.eventType}
                         onChange={(e) => setForm({ ...form, eventType: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
                       >
                         {eventOptions.map((opt) => (
                           <option key={opt} value={opt}>
@@ -456,7 +456,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         dir="ltr"
                         value={form.desiredDate}
                         onChange={(e) => setForm({ ...form, desiredDate: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
                       />
                       {errors.desiredDate && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.desiredDate}</p>
@@ -478,7 +478,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         dir="ltr"
                         value={form.guests}
                         onChange={(e) => setForm({ ...form, guests: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] tabular-nums focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] tabular-nums focus:border-[#8C702B] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -502,7 +502,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         'Specify your preferred dishes, reception venue, or any questions...',
                         'اذكروا الأطباق أو الحلويات المرغوبة، مكان الاستقبال أو أي تفاصيل أخرى...'
                       )}
-                      className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                      className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
                     />
                   </div>
 

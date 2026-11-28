@@ -105,7 +105,7 @@ export function Footer({ lang, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#DCC477]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F2EB]/60 pb-10 sm:pb-0">
+        <div className="mt-12 pt-8 border-t border-[#DCC477]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F2EB]/60 pb-16 sm:pb-12">
           <p>
             © {year} {brandFull}. {copy.footerRights}
           </p>

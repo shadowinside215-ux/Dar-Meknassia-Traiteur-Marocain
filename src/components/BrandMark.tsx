@@ -49,10 +49,10 @@ export function BrandMark({
   const circleSize =
     variant === 'footer'
       ? 'w-16 h-16 sm:w-20 sm:h-20'
-      : 'w-12 h-12 sm:w-14 sm:h-14';
+      : 'w-11 h-11 sm:w-14 sm:h-14';
 
   const content = (
-    <span className="inline-flex items-center gap-3.5 text-start">
+    <span className="inline-flex items-center gap-2.5 sm:gap-3.5 text-start">
       <span
         className={`relative rounded-full overflow-hidden bg-black border border-[#DCC477]/75 shrink-0 flex items-center justify-center shadow-[0_0_24px_rgba(220,196,119,0.14)] ${circleSize}`}
       >
@@ -67,10 +67,10 @@ export function BrandMark({
         )}
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="font-display text-xl sm:text-2xl font-medium tracking-wide text-[#F5F2EB]">
+        <span className="font-display text-lg sm:text-2xl font-medium tracking-wide text-[#F5F2EB]">
           {brandName}
         </span>
-        <span className="text-[11px] uppercase tracking-[0.18em] text-[#DCC477]/85 mt-0.5">
+        <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#DCC477]/85 mt-0.5">
           {subtitle}
         </span>
       </span>

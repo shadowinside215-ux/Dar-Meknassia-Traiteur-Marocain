@@ -294,7 +294,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   type="text"
                   value={form.companyName}
                   onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
                 />
                 {errors.companyName && (
                   <p className="mt-1.5 text-xs text-red-400">{errors.companyName}</p>
@@ -314,7 +314,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   type="text"
                   value={form.contactName}
                   onChange={(e) => setForm({ ...form, contactName: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
                 />
                 {errors.contactName && (
                   <p className="mt-1.5 text-xs text-red-400">{errors.contactName}</p>
@@ -336,7 +336,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="06 00 00 00 00"
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
                 />
                 {errors.phone && (
                   <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
@@ -358,7 +358,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="contact@entreprise.ma"
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
                 />
                 {errors.email && (
                   <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
@@ -377,7 +377,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                 <select
                   value={form.serviceType}
                   onChange={(e) => setForm({ ...form, serviceType: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
                 >
                   {serviceOptions.map((opt) => (
                     <option key={opt} value={opt}>
@@ -387,7 +387,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
                     {pickLang(
@@ -403,7 +403,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                     dir="ltr"
                     value={form.mealCount}
                     onChange={(e) => setForm({ ...form, mealCount: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] tabular-nums focus:border-[#DCC477] focus:outline-none"
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] tabular-nums focus:border-[#DCC477] focus:outline-none"
                   />
                   {errors.mealCount && (
                     <p className="mt-1.5 text-xs text-red-400">{errors.mealCount}</p>
@@ -422,7 +422,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   <select
                     value={form.frequency}
                     onChange={(e) => setForm({ ...form, frequency: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
                   >
                     {frequencyOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -453,7 +453,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   'Share delivery hours, dietary preferences, or site location...',
                   'تفاصيل التوصيل، الأوقات المفضلة، أو أي متطلبات خاصة...'
                 )}
-                className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
               />
             </div>
 

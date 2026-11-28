@@ -198,17 +198,101 @@ export const EVENT_SERVICES: ServiceData[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: 'g-5',
+    assetKey: 'gallery05',
+    titleFr: 'Table d’honneur or et noir',
+    titleEn: 'Luxury Black & Gold Reception Table',
+    titleAr: 'مائدة الشرف الفاخرة بالذهبي والأسود',
+    captionFr:
+      'Dressage complet de réception : vaisselle bordée d’or, candélabre, bouquets de fleurs fraîches, jus, macarons et bouchées salées.',
+    captionEn:
+      'Complete reception setting with gold-rimmed porcelain, black-and-gold candelabra, floral centerpiece, macarons, juices, and savories.',
+    captionAr:
+      'تنسيق متكامل لمائدة استقبال فاخرة بأطباق مذهبة وشمعدان وباقة ورود مع العصائر والماكارون والمملحات.',
+    span: 'standard',
+  },
+  {
+    id: 'g-7',
+    assetKey: 'gallery07',
+    titleFr: 'Duo de pastillas royales',
+    titleEn: 'Duo of Royal Moroccan Pastillas',
+    titleAr: 'ثنائي البسطيلة المغربية الملكية',
+    captionFr:
+      'Pastilla au poulet et amandes grillées garnie de briouates et œufs de caille, accompagnée d’une pastilla aux fruits de mer, crevettes et moules.',
+    captionEn:
+      'Chicken & toasted almond pastilla topped with mini briouates and quail eggs alongside a seafood pastilla garnished with shrimp, mussels, and lemon.',
+    captionAr:
+      'بسطيلة الدجاج واللوز المحمر مزينة بالبريوات وبيض السمان إلى جانب بسطيلة فواكه البحر المزينة بالقمرون وبلح البحر والليمون.',
+    span: 'standard',
+  },
+  {
+    id: 'g-8',
+    assetKey: 'gallery08',
+    titleFr: 'Méchoui d’agneau & légumes vapeur',
+    titleEn: 'Roasted Lamb Méchoui Platter',
+    titleAr: 'مشوي الخروف مع الخضر المطهوة على البخار',
+    captionFr:
+      'Épaule et côtelettes d’agneau rôties sur grand plat d’argent, entourées de carottes, haricots verts, brocolis, tomates cerises, mini briouates et coupelles de cumin et fleur de sel.',
+    captionEn:
+      'Slow-roasted lamb served on an expansive silver platter surrounded by steamed carrots, green beans, broccoli, cherry tomatoes, mini briouates, and cumin & sea salt.',
+    captionAr:
+      'لحم الخروف المحمر يقدم على طبق فضي كبير محاط بالجزر والفاصوليا الخضراء والبروكلي والطماطم الكرزية والبريوات مع الكمون والملح.',
+    span: 'standard',
+  },
+  {
+    id: 'g-6',
+    assetKey: 'gallery06',
+    titleFr: 'Centre de table cocktail & fruits secs',
+    titleEn: 'Floral Centerpiece, Macarons & Cocktail Spread',
+    titleAr: 'وسط المائدة بالورود والماكارون والمكسرات',
+    captionFr:
+      'Composition florale autour d’un candélabre doré avec coupes d’amandes grillées, macarons, fekkas salés aux amandes, jus frais et plateau de sushis.',
+    captionEn:
+      'Floral centerpiece beneath a gold candelabra surrounded by crystal bowls of roasted almonds, macarons, savory almond fekkas, fresh juices, and sushi.',
+    captionAr:
+      'تنسيق وسط المائدة بالورود الطبيعية مع كؤوس اللوز المحمص والماكارون والفقاص المالح والعصائر وطبق السوشي.',
+    span: 'standard',
+  },
+  {
+    id: 'g-9',
+    assetKey: 'gallery09',
+    titleFr: 'Plateau doré de sushis assortis',
+    titleEn: 'Assorted Sushi on Gold Platter',
+    titleAr: 'تشكيلة سوشي على طبق ذهبي',
+    captionFr:
+      'Makis saumon-avocat, california rolls enrobés d’avocat, tobiko rouge et sésame noir présentés sur plateau martelé doré avec sauce soja.',
+    captionEn:
+      'Avocado-draped California rolls, red tobiko rolls, black sesame rolls, and nori maki arranged on a hammered gold tray with soy dipping bowl.',
+    captionAr:
+      'تشكيلة متنوعة من لفائف السوشي بالأفوكادو والسمسم الأسود والتوبيكو تقدم على صينية ذهبية مع صلصة الصوجا.',
+    span: 'standard',
+  },
+  {
+    id: 'g-10',
+    assetKey: 'gallery10',
+    titleFr: 'Grand plateau de fruits de saison sculptés',
+    titleEn: 'Server-Presented Fresh Fruit Platter',
+    titleAr: 'طبق فواكه موسمية طازجة بتقديم مباشر',
+    captionFr:
+      'Ananas sculpté garni de brochettes de raisin rouge, clémentines, poire finement tranchée, pommes et pêches présentés en service gants noirs.',
+    captionEn:
+      'Carved pineapple with red grape skewers, peeled clementines, fanned pear, sliced apples, and peaches presented on a silver tray by gloved service staff.',
+    captionAr:
+      'أناناس مزين بحبات العنب الأحمر وكليمنتين وإجاص مقطع شرائح وتفاح وخوخ يقدم على طبق فضي مع خدمة راقية.',
+    span: 'standard',
+  },
+  {
     id: 'g-1',
     assetKey: 'gallery01',
     titleFr: 'Corbeille d’apparat de fruits frais',
     titleEn: 'Sculpted Fresh Fruit Platter',
     titleAr: 'طبق تقديم الفواكه الطازجة',
     captionFr:
-      'Présentation raffinée de fruits frais sculptés sur plateau d’argent marocain.',
+      'Présentation de mangue taillée en éventail, ananas, fraises, poires, pommes rouges, oranges et bananes sur plateau d’argent marocain.',
     captionEn:
-      'Refined arrangement of sculpted fresh fruits served on a traditional Moroccan silver platter.',
+      'Hand-carved mango, pineapple halves, strawberries, pears, apples, oranges, and bananas served on a traditional Moroccan silver platter.',
     captionAr:
-      'تقديم راقٍ للفواكه الطازجة بتقطيع فني على طبق فضي مغربي أصيل.',
+      'تقديم راقٍ للمانجو المقطع والأناناس والفراولة والإجاص والتفاح والبرتقال على طبق فضي مغربي أصيل.',
     span: 'standard',
   },
   {
@@ -218,11 +302,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Tiered Wedding Cake',
     titleAr: 'كعكة زفاف مزينة بأوراق الذهب',
     captionFr:
-      'Gâteau de cérémonie à trois étages rehaussé de feuilles d’or pour vos réceptions.',
+      'Gâteau de cérémonie à trois étages couvert de pâte à sucre nacrée, perles blanches et éclats de feuilles d’or comestibles.',
     captionEn:
-      'Three-tier ceremonial cake accented with gold leaf for your wedding reception.',
+      'Three-tier ceremonial wedding cake finished in white fondant with pearl accents and delicate edible gold leaf.',
     captionAr:
-      'كعكة زفاف فاخرة من ثلاث طبقات مزينة بأوراق الذهب لحفلات الاستقبال.',
+      'كعكة زفاف فاخرة من ثلاث طبقات مزينة باللؤلؤ الأبيض وأوراق الذهب الصالحة للأكل.',
     span: 'standard',
   },
   {
@@ -232,11 +316,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Gold Tray of Assorted Mignardises & Petits Fours',
     titleAr: 'صينية ذهبية من الحلويات والميني باتيسري الفاخرة',
     captionFr:
-      'Assortiment de mignardises au chocolat, tartelettes et entremets glacés servis sur plateau miroir doré.',
+      'Assortiment d’opéras au chocolat, tartelettes ganache-noisette, dômes glacés aux fruits rouges et au citron servis sur plateau miroir doré.',
     captionEn:
-      'Assortment of chocolate petits fours, hazelnut tartlets, and glazed domes served on an ornate gold mirror tray.',
+      'Assortment of chocolate opera slices, hazelnut tartlets, and glazed red-berry and lemon domes served on an ornate gold mirror tray.',
     captionAr:
-      'تشكيلة فاخرة من حلويات الشوكولاتة والتارت والميني باتيسري تقدم على صينية ذهبية.',
+      'تشكيلة فاخرة من قطع الأوبرا بالشوكولاتة وتارتولات البندق وقبب التوت والليمون تقدم على صينية ذهبية.',
     span: 'standard',
   },
   {
@@ -251,6 +335,62 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Assortment of fresh fruit juices (mango-orange, red berry, and avocado) served in cut-glass goblets on an ornate reception tray.',
     captionAr:
       'تشكيلة من العصائر الطبيعية الطازجة (المانجو والبرتقال، الفواكه الحمراء والأفوكادو) تقدم في كؤوس زجاجية أنيقة.',
+    span: 'standard',
+  },
+  {
+    id: 'g-11',
+    assetKey: 'gallery11',
+    titleFr: 'Bouchées cacao & amandes caramélisées',
+    titleEn: 'Cocoa Cups with Caramelized Almonds',
+    titleAr: 'تارتولات الكاكاو باللوز المكرمل',
+    captionFr:
+      'Coques sablées au cacao garnies d’éclats d’amandes torréfiées et caramélisées, présentées en coupe de porcelaine.',
+    captionEn:
+      'Crisp cocoa pastry cups generously filled with roasted caramelized almonds, stacked high in a porcelain serving bowl.',
+    captionAr:
+      'أكواب بسكويت الكاكاو الهش المحشوة برقائق اللوز المحمص والمكرمل تقدم في وعاء خزفي فاخر.',
+    span: 'standard',
+  },
+  {
+    id: 'g-12',
+    assetKey: 'gallery12',
+    titleFr: 'Sablés chocolat noir & feuille d’or',
+    titleEn: 'Gold-Leaf Dark Chocolate Sablés',
+    titleAr: 'صابلي الشوكولاتة الداكنة بأوراق الذهب',
+    captionFr:
+      'Sablés festonnés enrobés de chocolat noir fondant et sublimés d’une touche délicate de feuille d’or.',
+    captionEn:
+      'Scalloped Moroccan sablés coated in rich dark chocolate and finished with delicate accents of edible gold leaf.',
+    captionAr:
+      'قطع صابلي مغربية مغلفة بالشوكولاتة الداكنة ومزينة بلمسات دقيقة من أوراق الذهب.',
+    span: 'standard',
+  },
+  {
+    id: 'g-13',
+    assetKey: 'gallery13',
+    titleFr: 'Douceurs aux noix caramélisées',
+    titleEn: 'Caramelized Walnut Ceremonial Pastries',
+    titleAr: 'حلويات الجوز المكرمل في وعاء مطرز',
+    captionFr:
+      'Gâteaux traditionnels parfumés aux pépites de chocolat et couronnés de cerneaux de noix dorés au miel, présentés en coupe brodée.',
+    captionEn:
+      'Artisanal spiced walnut cookies studded with chocolate morsels and crowned with glazed whole walnuts in an embroidered ceremonial bowl.',
+    captionAr:
+      'حلويات تقليدية محشوة برقائق الشوكولاتة ومتوجة بأنصاف الجوز الملمع تقدم في طبق تقديم مطرز.',
+    span: 'standard',
+  },
+  {
+    id: 'g-14',
+    assetKey: 'gallery14',
+    titleFr: 'Gâteau de cérémonie aux framboises fraîches',
+    titleEn: 'Fresh Raspberry Whipped Cream Cake',
+    titleAr: 'كعكة احتفال بتوت العليق الطازج والكريمة',
+    captionFr:
+      'Grand entremets festif paré de rosaces de crème chantilly blanche, cœurs pochés et couronne généreuse de framboises fraîches.',
+    captionEn:
+      'Grand celebration cake bordered with piped white whipped-cream rosettes and hearts, lavishly topped with fresh red raspberries.',
+    captionAr:
+      'كعكة احتفال كبيرة مزينة بالكريمة المخفوقة البيضاء وتوت العليق الطازج على كامل السطح.',
     span: 'standard',
   },
 ];
@@ -461,8 +601,8 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     galleryKicker: 'Aperçu visuel',
     galleryTitle: 'Galerie de nos réalisations',
     gallerySubtitle:
-      'Découvrez nos présentations événementielles, pièces montées et plateaux de réception.',
-    viewFullGallery: 'Ouvrir la galerie complète',
+      'Découvrez nos tables de réception, pastillas, méchouis, pièces montées, plateaux de mignardises et jus frais.',
+    viewFullGallery: 'Ouvrir toute la galerie (14 photos)',
     corporateBannerKicker: 'Espace Professionnels',
     corporateBannerTitle: 'Des solutions de restauration pour les professionnels.',
     corporateBannerText:
@@ -501,7 +641,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
       'Renseignez les besoins de votre établissement afin de préparer un échange direct et structuré.',
     galleryPageTitle: 'Galerie',
     galleryPageSubtitle:
-      'Découvrez en images les réalisations et présentations signées Dar Meknassia.',
+      'Découvrez en images les réceptions, tables d’honneur, plats marocains et créations pâtissières signées Dar Meknassia.',
     contactPageTitle: 'Contact & Demande de devis',
     contactPageSubtitle:
       'Nous sommes à votre écoute à Salé Al Jadida pour toute demande de prestation, commande spéciale ou partenariat entreprise.',
@@ -558,8 +698,8 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     galleryKicker: 'Visual Showcase',
     galleryTitle: 'Event & Reception Gallery',
     gallerySubtitle:
-      'Explore our signature reception platters, ceremonial cakes, and mignardises.',
-    viewFullGallery: 'Open Full Gallery',
+      'Explore our reception tables, pastillas, roasted méchoui, tiered cakes, mignardises, and fresh juices.',
+    viewFullGallery: 'Open Full Gallery (14 photos)',
     corporateBannerKicker: 'Corporate Solutions',
     corporateBannerTitle: 'Catering solutions tailored for professionals.',
     corporateBannerText:
@@ -598,7 +738,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
       'Share your organization’s requirements to initiate a direct, structured inquiry.',
     galleryPageTitle: 'Gallery',
     galleryPageSubtitle:
-      'A curated look at receptions, platters, and patisserie creations by Dar Meknassia.',
+      'A curated showcase of receptions, table styling, ceremonial Moroccan dishes, and artisanal pastries by Dar Meknassia.',
     contactPageTitle: 'Contact & Quotation',
     contactPageSubtitle:
       'We are at your service in Salé Al Jadida for event catering, custom orders, and corporate partnerships.',
@@ -654,8 +794,8 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     galleryKicker: 'معرض الأعمال',
     galleryTitle: 'لمحة عن تجهيزاتنا وإبداعاتنا',
     gallerySubtitle:
-      'اكتشفوا لمحات حقيقية من تقديم الفواكه، كعكات الزفاف، وصواني الحلويات الراقية.',
-    viewFullGallery: 'تصفح المعرض الكامل',
+      'اكتشفوا تنسيق موائد الاستقبال، البسطيلة، المشوي، كعكات الزفاف، صواني الحلويات والعصائر الطازجة.',
+    viewFullGallery: 'تصفح المعرض الكامل (14 صورة)',
     corporateBannerKicker: 'فضاء المؤسسات',
     corporateBannerTitle: 'حلول تموين متكاملة للمؤسسات والمهنيين.',
     corporateBannerText:
@@ -694,7 +834,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
       'املأوا المعطيات أسفله لترتيب تواصل مباشر ومنظم حول احتياجات مؤسستكم.',
     galleryPageTitle: 'المعرض',
     galleryPageSubtitle:
-      'صور حقيقية لتقديمات ومناسبات من توقيع دار مكناسية للتموين.',
+      'صور حقيقية لموائد الاستقبال والأطباق المغربية والحلويات الفاخرة من توقيع دار مكناسية للتموين.',
     contactPageTitle: 'اتصل بنا وطلب عرض السعر',
     contactPageSubtitle:
       'يسعدنا استقبال تواصلكم في سلا الجديدة لجميع طلبات المناسبات والطلبات الخاصة وتموين الشركات.',

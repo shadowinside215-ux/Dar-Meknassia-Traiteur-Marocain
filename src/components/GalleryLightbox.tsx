@@ -78,7 +78,7 @@ export function GalleryLightbox({
           animate={{ opacity: 1 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 bg-[#080808]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+          className="fixed inset-0 z-[70] bg-[#080808]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
           onClick={onClose}
         >
           <div
@@ -101,7 +101,7 @@ export function GalleryLightbox({
           </div>
 
           <div
-            className="relative flex-1 flex items-center justify-center max-w-5xl w-full mx-auto my-4 min-h-0"
+            className="relative flex-1 flex items-center justify-center max-w-5xl w-full mx-auto my-3 sm:my-4 min-h-0"
             onClick={(e) => e.stopPropagation()}
           >
             {items.length > 1 && (
@@ -119,27 +119,15 @@ export function GalleryLightbox({
               </button>
             )}
 
-            <div className="relative w-full max-h-[74vh] aspect-[16/10] bg-[#11100D] border border-[#DCC477]/30 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full max-h-[65vh] sm:max-h-[74vh] aspect-[4/3] sm:aspect-[16/10] bg-[#11100D] border border-[#DCC477]/30 flex items-center justify-center overflow-hidden">
               {!mediaError ? (
-                asset.type === 'video' ? (
-                  <video
-                    src={asset.src}
-                    poster={asset.posterSrc}
-                    controls
-                    autoPlay
-                    playsInline
-                    onError={() => setMediaError(true)}
-                    className="w-full h-full object-contain"
-                  />
-                ) : (
-                  <img
-                    src={asset.src}
-                    alt={title}
-                    referrerPolicy="no-referrer"
-                    onError={() => setMediaError(true)}
-                    className="w-full h-full object-contain"
-                  />
-                )
+                <img
+                  src={asset.src}
+                  alt={title}
+                  referrerPolicy="no-referrer"
+                  onError={() => setMediaError(true)}
+                  className="w-full h-full object-contain"
+                />
               ) : (
                 <div className="p-8 text-center">
                   <p className="font-display text-2xl text-[#F5F2EB] mb-2">{title}</p>
@@ -165,12 +153,45 @@ export function GalleryLightbox({
           </div>
 
           <div
-            className="max-w-3xl w-full mx-auto text-center space-y-1"
+            className="max-w-3xl w-full mx-auto text-center space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-display text-xl sm:text-2xl text-[#F5F2EB]">{title}</h3>
-            {caption && (
-              <p className="text-xs sm:text-sm text-[#F5F2EB]/70">{caption}</p>
+            <div className="space-y-1">
+              <h3 className="font-display text-lg sm:text-2xl text-[#F5F2EB]">{title}</h3>
+              {caption && (
+                <p className="text-xs sm:text-sm text-[#F5F2EB]/75 leading-relaxed">
+                  {caption}
+                </p>
+              )}
+            </div>
+
+            {items.length > 1 && (
+              <div className="flex sm:hidden items-center justify-center gap-4 pt-1">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label={pickLang(lang, 'Précédent', 'Previous', 'السابق')}
+                  className="inline-flex items-center justify-center w-11 h-11 border border-[#DCC477]/45 bg-[#11100D] text-[#DCC477] active:bg-[#DCC477] active:text-[#080808]"
+                >
+                  {lang === 'ar' ? (
+                    <ChevronRight className="w-5 h-5" />
+                  ) : (
+                    <ChevronLeft className="w-5 h-5" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label={pickLang(lang, 'Suivant', 'Next', 'التالي')}
+                  className="inline-flex items-center justify-center w-11 h-11 border border-[#DCC477]/45 bg-[#11100D] text-[#DCC477] active:bg-[#DCC477] active:text-[#080808]"
+                >
+                  {lang === 'ar' ? (
+                    <ChevronLeft className="w-5 h-5" />
+                  ) : (
+                    <ChevronRight className="w-5 h-5" />
+                  )}
+                </button>
+              </div>
             )}
           </div>
         </motion.div>

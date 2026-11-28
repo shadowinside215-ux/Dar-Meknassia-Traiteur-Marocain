@@ -48,7 +48,7 @@ export function GalleryPage({ lang }: GalleryPageProps) {
 
       <section className="bg-[#F7F2E8] text-[#171410] py-16 lg:py-24 min-h-[55vh]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {GALLERY_ITEMS.map((item, idx) => {
               const title = pickLang(lang, item.titleFr, item.titleEn, item.titleAr);
               const caption = pickLang(lang, item.captionFr, item.captionEn, item.captionAr);
@@ -60,7 +60,7 @@ export function GalleryPage({ lang }: GalleryPageProps) {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{
                     duration: 0.45,
-                    delay: idx * 0.06,
+                    delay: Math.min(idx * 0.04, 0.35),
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >
@@ -69,28 +69,28 @@ export function GalleryPage({ lang }: GalleryPageProps) {
                     onClick={() => setLightboxIndex(idx)}
                     className="group w-full h-full text-start flex flex-col bg-[#EFE8DA] border border-[#C7B795]/50 hover:border-[#8C702B] transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C702B]"
                   >
-                    <div className="relative overflow-hidden">
-                      <ImageCurtain immediate>
+                    <div className="relative w-full overflow-hidden">
+                      <ImageCurtain immediate={idx < 3}>
                         <MediaFrame
                           assetKey={item.assetKey}
                           lang={lang}
                           theme="ivory"
-                          aspectClass="aspect-[4/3]"
+                          aspectClass="aspect-[4/3] w-full"
                           className="border-none transition-transform duration-700 group-hover:scale-[1.04]"
-                          priority
+                          priority={idx < 3}
                         />
                       </ImageCurtain>
 
                       <span
                         aria-hidden="true"
-                        className="absolute top-4 right-4 w-9 h-9 bg-[#080808]/85 text-[#DCC477] flex items-center justify-center opacity-90 group-hover:bg-[#DCC477] group-hover:text-[#080808] transition-colors"
+                        className="absolute top-3.5 right-3.5 rtl:right-auto rtl:left-3.5 w-9 h-9 bg-[#080808]/85 text-[#DCC477] flex items-center justify-center opacity-90 group-hover:bg-[#DCC477] group-hover:text-[#080808] transition-colors"
                       >
                         <Expand className="w-4 h-4" />
                       </span>
                     </div>
 
-                    <div className="p-6 flex-1">
-                      <h2 className="font-display text-2xl text-[#171410] group-hover:text-[#8C702B] transition-colors">
+                    <div className="p-5 sm:p-6 flex-1">
+                      <h2 className="font-display text-xl sm:text-2xl text-[#171410] group-hover:text-[#8C702B] transition-colors">
                         {title}
                       </h2>
                       <p className="mt-1.5 text-sm text-[#4B4337] leading-relaxed">

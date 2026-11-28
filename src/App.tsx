@@ -49,7 +49,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F2EB] font-body">
+    <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F2EB] font-body overflow-x-hidden">
       <Navbar
         currentPage={currentPage}
         lang={lang}
