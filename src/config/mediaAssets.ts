@@ -1,58 +1,42 @@
 import { MediaAsset } from '../types';
 
-export const LOGO_ASSET_PATH =
-  '/assets/aistudio/491466305_17842408059478368_2823791308766370791_n_117a6145.jpg';
+export const LOGO_ASSET_PATH = '/assets/media/dar-meknassia-logo.jpg';
 
-export const HERO_FRUIT_PLATTER_PATH =
-  '/assets/aistudio/626178275_17875802901478368_18412310968860040_n_3eaa2057.jpg';
+export const HERO_FRUIT_PLATTER_PATH = '/assets/media/hero-fruit-platter.jpg';
 
-export const CRAFTSMANSHIP_CAKE_PATH =
-  '/assets/aistudio/602010107_17870948508478368_1409174367885152994_n_8baff622.jpg';
+export const CRAFTSMANSHIP_CAKE_PATH = '/assets/media/tiered-wedding-cake.jpg';
 
-export const MIGNARDISES_TRAY_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_132903_743e98b2.png';
+export const MIGNARDISES_TRAY_PATH = '/assets/media/mignardises-gold-tray.png';
 
-export const JUICES_TRAY_PATH =
-  '/assets/aistudio/image_f2d674a8.png';
+export const JUICES_TRAY_PATH = '/assets/media/reception-juices-tray.png';
 
-export const TABLE_CENTERPIECE_PATH =
-  '/assets/aistudio/image_9b119a4f.png';
+export const TABLE_CENTERPIECE_PATH = '/assets/media/floral-centerpiece-spread.png';
 
-export const RECEPTION_TABLE_FULL_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140109_6de87c3d.png';
+export const RECEPTION_TABLE_FULL_PATH = '/assets/media/luxury-reception-table.png';
 
-export const PASTILLAS_DUO_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140142_046f64b5.png';
+export const PASTILLAS_DUO_PATH = '/assets/media/royal-pastillas-duo.png';
 
-export const MECHOUI_LAMB_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140129_95f64396.png';
+export const MECHOUI_LAMB_PATH = '/assets/media/roasted-lamb-mechoui.png';
 
-export const SUSHI_PLATTER_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140059_7c660367.png';
+export const SUSHI_PLATTER_PATH = '/assets/media/assorted-sushi-platter.png';
 
-export const SERVER_FRUIT_TRAY_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140157_e98cabc7.png';
+export const SERVER_FRUIT_TRAY_PATH = '/assets/media/server-fruit-platter.png';
 
-export const ALMOND_CHOCOLATE_CUPS_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140209_e0082c8e.png';
+export const ALMOND_CHOCOLATE_CUPS_PATH = '/assets/media/cocoa-almond-cups.png';
 
-export const GOLD_LEAF_SABLES_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140218_574c9e76.png';
+export const GOLD_LEAF_SABLES_PATH = '/assets/media/gold-leaf-sables.png';
 
-export const WALNUT_COOKIES_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140240_29a70ff5.png';
+export const WALNUT_COOKIES_PATH = '/assets/media/walnut-ceremonial-pastries.png';
 
-export const RASPBERRY_CAKE_PATH =
-  '/assets/aistudio/Screenshot_2026-11-28_140410_0fe74546.png';
+export const RASPBERRY_CAKE_PATH = '/assets/media/raspberry-celebration-cake.png';
 
 /**
  * Centralized Media Asset Registry for Traiteur Dar Meknassia.
- * Contains strictly verified local uploaded photographs.
  */
 export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   logo: {
     id: 'logo',
-    filename: '491466305_17842408059478368_2823791308766370791_n_117a6145.jpg',
+    filename: 'dar-meknassia-logo.jpg',
     src: LOGO_ASSET_PATH,
     type: 'image',
     aspectRatio: '1:1',
@@ -62,7 +46,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   heroMain: {
     id: 'heroMain',
-    filename: '626178275_17875802901478368_18412310968860040_n_3eaa2057.jpg',
+    filename: 'hero-fruit-platter.jpg',
     src: HERO_FRUIT_PLATTER_PATH,
     type: 'image',
     aspectRatio: '3:2',
@@ -72,7 +56,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   aboutAtelier: {
     id: 'aboutAtelier',
-    filename: '602010107_17870948508478368_1409174367885152994_n_8baff622.jpg',
+    filename: 'tiered-wedding-cake.jpg',
     src: CRAFTSMANSHIP_CAKE_PATH,
     type: 'image',
     aspectRatio: '4:5',
@@ -82,7 +66,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery01: {
     id: 'gallery01',
-    filename: '626178275_17875802901478368_18412310968860040_n_3eaa2057.jpg',
+    filename: 'hero-fruit-platter.jpg',
     src: HERO_FRUIT_PLATTER_PATH,
     type: 'image',
     aspectRatio: '3:2',
@@ -92,7 +76,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery02: {
     id: 'gallery02',
-    filename: '602010107_17870948508478368_1409174367885152994_n_8baff622.jpg',
+    filename: 'tiered-wedding-cake.jpg',
     src: CRAFTSMANSHIP_CAKE_PATH,
     type: 'image',
     aspectRatio: '4:5',
@@ -102,7 +86,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery03: {
     id: 'gallery03',
-    filename: 'Screenshot_2026-11-28_132903_743e98b2.png',
+    filename: 'mignardises-gold-tray.png',
     src: MIGNARDISES_TRAY_PATH,
     type: 'image',
     aspectRatio: '16:10',
@@ -112,7 +96,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery04: {
     id: 'gallery04',
-    filename: 'image_f2d674a8.png',
+    filename: 'reception-juices-tray.png',
     src: JUICES_TRAY_PATH,
     type: 'image',
     aspectRatio: '3:2',
@@ -122,7 +106,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery05: {
     id: 'gallery05',
-    filename: 'Screenshot_2026-11-28_140109_6de87c3d.png',
+    filename: 'luxury-reception-table.png',
     src: RECEPTION_TABLE_FULL_PATH,
     type: 'image',
     aspectRatio: '3:2',
@@ -132,7 +116,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery06: {
     id: 'gallery06',
-    filename: 'image_9b119a4f.png',
+    filename: 'floral-centerpiece-spread.png',
     src: TABLE_CENTERPIECE_PATH,
     type: 'image',
     aspectRatio: '3:2',
@@ -142,7 +126,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery07: {
     id: 'gallery07',
-    filename: 'Screenshot_2026-11-28_140142_046f64b5.png',
+    filename: 'royal-pastillas-duo.png',
     src: PASTILLAS_DUO_PATH,
     type: 'image',
     aspectRatio: '4:3',
@@ -152,7 +136,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery08: {
     id: 'gallery08',
-    filename: 'Screenshot_2026-11-28_140129_95f64396.png',
+    filename: 'roasted-lamb-mechoui.png',
     src: MECHOUI_LAMB_PATH,
     type: 'image',
     aspectRatio: '4:3',
@@ -162,7 +146,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery09: {
     id: 'gallery09',
-    filename: 'Screenshot_2026-11-28_140059_7c660367.png',
+    filename: 'assorted-sushi-platter.png',
     src: SUSHI_PLATTER_PATH,
     type: 'image',
     aspectRatio: '3:2',
@@ -172,7 +156,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery10: {
     id: 'gallery10',
-    filename: 'Screenshot_2026-11-28_140157_e98cabc7.png',
+    filename: 'server-fruit-platter.png',
     src: SERVER_FRUIT_TRAY_PATH,
     type: 'image',
     aspectRatio: '4:3',
@@ -182,7 +166,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery11: {
     id: 'gallery11',
-    filename: 'Screenshot_2026-11-28_140209_e0082c8e.png',
+    filename: 'cocoa-almond-cups.png',
     src: ALMOND_CHOCOLATE_CUPS_PATH,
     type: 'image',
     aspectRatio: '4:3',
@@ -192,7 +176,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery12: {
     id: 'gallery12',
-    filename: 'Screenshot_2026-11-28_140218_574c9e76.png',
+    filename: 'gold-leaf-sables.png',
     src: GOLD_LEAF_SABLES_PATH,
     type: 'image',
     aspectRatio: '4:3',
@@ -202,7 +186,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery13: {
     id: 'gallery13',
-    filename: 'Screenshot_2026-11-28_140240_29a70ff5.png',
+    filename: 'walnut-ceremonial-pastries.png',
     src: WALNUT_COOKIES_PATH,
     type: 'image',
     aspectRatio: '4:3',
@@ -212,7 +196,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
   gallery14: {
     id: 'gallery14',
-    filename: 'Screenshot_2026-11-28_140410_0fe74546.png',
+    filename: 'raspberry-celebration-cake.png',
     src: RASPBERRY_CAKE_PATH,
     type: 'image',
     aspectRatio: '4:3',
