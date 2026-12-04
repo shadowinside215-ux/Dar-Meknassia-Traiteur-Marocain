@@ -23,10 +23,10 @@ export interface MediaAsset {
   src: string;
   type: 'image' | 'video';
   aspectRatio: string;
+  fit?: 'cover' | 'contain';
   labelFr: string;
   labelEn: string;
   labelAr: string;
-  posterSrc?: string;
 }
 
 export interface GalleryItem {
@@ -39,4 +39,17 @@ export interface GalleryItem {
   captionEn: string;
   captionAr: string;
   span?: 'wide' | 'tall' | 'standard';
+}
+
+export interface VideoReelItem {
+  id: string;
+  src: string;
+  poster: string;
+  durationLabel: string;
+  titleFr: string;
+  titleEn: string;
+  titleAr: string;
+  captionFr: string;
+  captionEn: string;
+  captionAr: string;
 }

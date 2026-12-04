@@ -5,7 +5,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { AboutPage } from './pages/AboutPage';
@@ -49,7 +48,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F2EB] font-body overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#1E0A36] text-white font-body overflow-x-hidden">
       <Navbar
         currentPage={currentPage}
         lang={lang}
@@ -61,10 +60,10 @@ export default function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={`${currentPage}-${lang}`}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.995 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             {currentPage === 'home' && (
               <HomePage lang={lang} onNavigate={handleNavigate} />
@@ -89,7 +88,6 @@ export default function App() {
       </main>
 
       <Footer lang={lang} onNavigate={handleNavigate} />
-      <FloatingWhatsApp lang={lang} />
     </div>
   );
 }

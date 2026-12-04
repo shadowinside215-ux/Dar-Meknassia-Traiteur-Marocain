@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import {
-  BUSINESS_INFO,
-  buildWhatsAppUrl,
-  getDefaultWhatsAppMessage,
-} from '../config/businessInfo';
+import { BUSINESS_INFO } from '../config/businessInfo';
 import { NAV_ITEMS, UI_COPY, pickLang } from '../data/content';
 import { Language, PageId } from '../types';
 import { BrandMark } from './BrandMark';
@@ -35,7 +31,7 @@ export function Navbar({
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -62,7 +58,7 @@ export function Navbar({
   }, [mobileOpen]);
 
   const copy = UI_COPY[lang];
-  const whatsappHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(lang));
+  const isTransparentHeroBar = currentPage === 'home' && !scrolled && !mobileOpen;
 
   const handleLinkClick = (page: PageId) => {
     setMobileOpen(false);
@@ -72,10 +68,11 @@ export function Navbar({
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled || mobileOpen
-            ? 'bg-[#080808]/95 backdrop-blur-md border-b border-[#DCC477]/25 shadow-lg shadow-black/30'
-            : 'bg-[#080808]/90 backdrop-blur-sm border-b border-[#DCC477]/15'
+        data-hero-navbar
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+          isTransparentHeroBar
+            ? 'bg-gradient-to-b from-black/55 via-black/20 to-transparent border-b border-white/10'
+            : 'bg-[#240D42]/94 backdrop-blur-md border-b border-[#D4AF37]/30 shadow-[0_12px_40px_rgba(12,3,24,0.45)]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 lg:h-24 flex items-center justify-between gap-4">
@@ -96,10 +93,10 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleLinkClick(item.id)}
-                  className={`relative py-2 text-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors ${
+                  className={`relative py-2 text-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors drop-shadow-[0_1px_6px_rgba(20,6,38,0.6)] ${
                     active
-                      ? 'text-[#DCC477]'
-                      : 'text-[#F5F2EB]/85 hover:text-[#F3E5B9]'
+                      ? 'text-[#F7E7B4]'
+                      : 'text-white/95 hover:text-[#F7E7B4]'
                   }`}
                 >
                   <span>{pickLang(lang, item.labelFr, item.labelEn, item.labelAr)}</span>
@@ -107,7 +104,7 @@ export function Navbar({
                     <motion.span
                       layoutId={shouldReduceMotion ? undefined : 'nav-active-underline'}
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute bottom-0 inset-x-0 h-[2px] bg-[#DCC477]"
+                      className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#D4AF37] via-[#F7E7B4] to-[#D4AF37]"
                     />
                   )}
                 </button>
@@ -119,7 +116,11 @@ export function Navbar({
             <div
               role="group"
               aria-label={pickLang(lang, 'Langue', 'Language', 'اللغة')}
-              className="hidden sm:flex items-center border border-[#DCC477]/35 bg-[#11100D]"
+              className={`hidden sm:flex items-center border transition-colors ${
+                isTransparentHeroBar
+                  ? 'border-[#F7E7B4]/40 bg-black/42'
+                  : 'border-[#D4AF37]/40 bg-[#32155A]/92'
+              }`}
             >
               {LANG_OPTIONS.map((opt) => {
                 const selected = lang === opt.id;
@@ -130,8 +131,8 @@ export function Navbar({
                     onClick={() => onChangeLang(opt.id)}
                     className={`px-2.5 py-1.5 text-[11px] font-semibold tracking-wider transition-colors ${
                       selected
-                        ? 'bg-[#DCC477] text-[#080808]'
-                        : 'text-[#F5F2EB]/80 hover:text-[#DCC477]'
+                        ? 'bg-[#E5C76B] text-[#1D0934]'
+                        : 'text-[#EFE8FA]/90 hover:text-white'
                     }`}
                   >
                     {opt.label}
@@ -140,15 +141,13 @@ export function Navbar({
               })}
             </div>
 
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-[#DCC477] text-[#080808] text-xs font-semibold tracking-wide hover:bg-[#F3E5B9] transition-colors whitespace-nowrap shrink-0"
+            <button
+              type="button"
+              onClick={() => handleLinkClick('contact')}
+              className="btn-luxury-gold hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap shrink-0"
             >
-              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{copy.whatsappBtn}</span>
-            </a>
+              {copy.headerCta}
+            </button>
 
             <button
               type="button"
@@ -160,7 +159,11 @@ export function Navbar({
                   ? pickLang(lang, 'Fermer le menu', 'Close menu', 'إغلاق القائمة')
                   : pickLang(lang, 'Ouvrir le menu', 'Open menu', 'فتح القائمة')
               }
-              className="xl:hidden inline-flex items-center justify-center w-11 h-11 border border-[#DCC477]/50 bg-[#11100D] text-[#DCC477] hover:bg-[#DCC477] hover:text-[#080808] transition-colors"
+              className={`xl:hidden inline-flex items-center justify-center w-11 h-11 border transition-colors ${
+                isTransparentHeroBar
+                  ? 'border-[#F7E7B4]/50 bg-black/45 text-white hover:bg-[#E5C76B] hover:text-[#1D0934]'
+                  : 'border-[#D4AF37]/55 bg-[#311356] text-white hover:bg-[#E5C76B] hover:text-[#1D0934]'
+              }`}
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -168,7 +171,6 @@ export function Navbar({
         </div>
       </header>
 
-      {/* Rendered outside <header> so backdrop-blur on <header> cannot clip fixed full-height drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -180,11 +182,10 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="xl:hidden fixed inset-x-0 top-20 lg:top-24 bottom-0 z-[60] bg-[#080808] border-t border-[#DCC477]/25 overflow-y-auto moroccan-lattice-dark"
+            className="xl:hidden fixed inset-x-0 top-20 lg:top-24 bottom-0 z-[60] bg-[#1F0B38] border-t border-[#D4AF37]/30 overflow-y-auto moroccan-lattice-purple"
           >
             <div className="max-w-2xl mx-auto px-6 py-8 pb-24 flex flex-col gap-8">
-              {/* All Website Sections */}
-              <nav className="flex flex-col divide-y divide-[#DCC477]/15">
+              <nav className="flex flex-col divide-y divide-[#D4AF37]/20">
                 {NAV_ITEMS.map((item, idx) => {
                   const active = currentPage === item.id;
                   return (
@@ -201,12 +202,12 @@ export function Navbar({
                       onClick={() => handleLinkClick(item.id)}
                       className={`py-4 text-start font-display text-2xl transition-colors flex items-center justify-between ${
                         active
-                          ? 'text-[#DCC477]'
-                          : 'text-[#F5F2EB] hover:text-[#F3E5B9]'
+                          ? 'text-[#F3DF9E]'
+                          : 'text-white hover:text-[#F3DF9E]'
                       }`}
                     >
                       <span>{pickLang(lang, item.labelFr, item.labelEn, item.labelAr)}</span>
-                      <span className="text-xs font-mono text-[#DCC477]/75 tabular-nums">
+                      <span className="text-xs font-mono text-[#E5C76B]/85 tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </motion.button>
@@ -214,9 +215,8 @@ export function Navbar({
                 })}
               </nav>
 
-              {/* Language Switcher */}
-              <div className="pt-2 border-t border-[#DCC477]/20 space-y-3">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#DCC477]/85 font-semibold">
+              <div className="pt-2 border-t border-[#D4AF37]/20 space-y-3">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#E5C76B] font-semibold">
                   {pickLang(lang, 'Langue', 'Language', 'اللغة')}
                 </p>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -229,8 +229,8 @@ export function Navbar({
                         onClick={() => onChangeLang(opt.id)}
                         className={`px-3 py-2.5 text-xs font-semibold border transition-colors ${
                           selected
-                            ? 'bg-[#DCC477] border-[#DCC477] text-[#080808]'
-                            : 'bg-[#11100D] border-[#DCC477]/35 text-[#F5F2EB]/85 hover:border-[#DCC477]'
+                            ? 'bg-[#E5C76B] border-[#E5C76B] text-[#1D0934]'
+                            : 'bg-[#2E1252] border-[#D4AF37]/40 text-white hover:border-[#E5C76B]'
                         }`}
                       >
                         {opt.label} · {opt.full}
@@ -240,31 +240,28 @@ export function Navbar({
                 </div>
               </div>
 
-              {/* Instagram, Facebook & Direct Contact */}
-              <div className="pt-2 border-t border-[#DCC477]/20 space-y-4">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#DCC477]/85 font-semibold">
+              <div className="pt-2 border-t border-[#D4AF37]/20 space-y-4">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#E5C76B] font-semibold">
                   {copy.followUs}
                 </p>
 
-                <SocialLinks theme="dark" showLabels />
+                <SocialLinks theme="purple" showLabels />
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#DCC477] text-[#080808] text-xs font-semibold tracking-wide hover:bg-[#F3E5B9] transition-colors flex-1 sm:flex-none"
+                  <button
+                    type="button"
+                    onClick={() => handleLinkClick('contact')}
+                    className="btn-luxury-gold inline-flex items-center justify-center px-5 py-3 text-xs font-semibold tracking-wide flex-1 sm:flex-none"
                   >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
-                    <span>{copy.whatsappBtn}</span>
-                  </a>
+                    {copy.headerCta}
+                  </button>
 
                   <a
                     href={`tel:${BUSINESS_INFO.phoneTel}`}
                     dir="ltr"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#DCC477]/45 bg-[#11100D] text-[#F5F2EB] text-xs font-semibold tabular-nums hover:border-[#DCC477] transition-colors flex-1 sm:flex-none"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#D4AF37]/50 bg-[#2E1252] text-white text-xs font-semibold tabular-nums hover:border-[#E5C76B] transition-colors flex-1 sm:flex-none"
                   >
-                    <Phone className="w-4 h-4 text-[#DCC477] shrink-0" />
+                    <Phone className="w-4 h-4 text-[#E5C76B] shrink-0" />
                     <span>{BUSINESS_INFO.phoneDisplay}</span>
                   </a>
                 </div>

@@ -7,16 +7,18 @@ import {
   Copy,
   ExternalLink,
   MapPin,
-  MessageCircle,
   Phone,
+  Send,
 } from 'lucide-react';
-import {
-  BUSINESS_INFO,
-  buildWhatsAppUrl,
-  getDefaultWhatsAppMessage,
-} from '../config/businessInfo';
+import { BUSINESS_INFO } from '../config/businessInfo';
 import { UI_COPY, pickLang } from '../data/content';
-import { GoldRuleReveal, LineReveal, Reveal } from '../components/MotionPrimitives';
+import {
+  FloatingLattice3D,
+  LineReveal,
+  PurpleRuleReveal,
+  Reveal,
+  ScrollDepth3D,
+} from '../components/MotionPrimitives';
 import { SocialLinks } from '../components/SocialLinks';
 import { Language, PageId } from '../types';
 
@@ -186,8 +188,6 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
     const summary = buildSummary();
     setSubmittedSummary(summary);
     setCopied(false);
-
-    window.open(buildWhatsAppUrl(summary), '_blank', 'noopener,noreferrer');
   };
 
   const handleCopy = async () => {
@@ -200,7 +200,6 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
     }
   };
 
-  const defaultWhatsappHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(lang));
   const brandFull = pickLang(
     lang,
     BUSINESS_INFO.brandNameFr,
@@ -215,23 +214,24 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
   );
 
   return (
-    <div className="pt-24 lg:pt-28 bg-[#080808] text-[#F5F2EB]">
-      <section className="py-16 lg:py-24 border-b border-[#DCC477]/20 moroccan-lattice-dark">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-24 lg:pt-28 bg-[#1E0A36] text-white">
+      <section className="relative py-16 lg:py-24 border-b border-[#D4AF37]/25 overflow-hidden">
+        <FloatingLattice3D />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <Reveal immediate>
-              <p className="text-xs tracking-[0.22em] uppercase text-[#DCC477] font-medium mb-4">
+              <p className="text-xs tracking-[0.24em] uppercase text-[#E5C76B] font-medium mb-4">
                 {brandFull}
               </p>
             </Reveal>
             <LineReveal immediate delay={0.05}>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#F5F2EB] leading-tight [text-wrap:balance]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-white leading-tight [text-wrap:balance]">
                 {copy.contactPageTitle}
               </h1>
             </LineReveal>
-            <GoldRuleReveal immediate delay={0.18} className="max-w-[180px] mt-6" />
+            <PurpleRuleReveal immediate tone="lavender" delay={0.18} className="max-w-[200px] mt-6" />
             <Reveal immediate delay={0.14}>
-              <p className="mt-6 text-base sm:text-lg text-[#F5F2EB]/75 leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-[#E4DAF5] leading-relaxed">
                 {copy.contactPageSubtitle}
               </p>
             </Reveal>
@@ -239,25 +239,26 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
         </div>
       </section>
 
-      <section className="bg-[#F7F2E8] text-[#171410] py-16 lg:py-24">
+      <section className="bg-[#FAF7F2] text-[#220E3A] py-16 lg:py-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-5 space-y-8">
-              <Reveal className="p-7 sm:p-8 bg-[#EFE8DA] border border-[#C7B795]/55 space-y-6">
-                <h2 className="font-display text-3xl text-[#171410]">
+              <ScrollDepth3D depth="subtle">
+                <div className="p-7 sm:p-8 bg-white border border-[#DFD2EE] shadow-[0_14px_38px_rgba(30,10,54,0.06)] space-y-6">
+                <h2 className="font-display text-3xl text-[#24103B]">
                   {copy.contactInfoTitle}
                 </h2>
 
-                <div className="space-y-5 text-sm text-[#4B4337]">
+                <div className="space-y-5 text-sm text-[#4D3866]">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8C702B] mb-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6D28D9] mb-1">
                       {copy.phoneLabel}
                     </p>
                     <a
                       href={`tel:${BUSINESS_INFO.phoneTel}`}
-                      className="inline-flex items-center gap-2.5 text-lg font-semibold text-[#171410] hover:text-[#8C702B] transition-colors"
+                      className="inline-flex items-center gap-2.5 text-lg font-semibold text-[#24103B] hover:text-[#6D28D9] transition-colors"
                     >
-                      <Phone className="w-4 h-4 text-[#8C702B]" />
+                      <Phone className="w-4 h-4 text-[#6D28D9]" />
                       <span dir="ltr" className="tabular-nums">
                         {BUSINESS_INFO.phoneDisplay}
                       </span>
@@ -265,14 +266,14 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8C702B] mb-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6D28D9] mb-1">
                       {copy.addressLabel}
                     </p>
-                    <div className="flex items-start gap-2.5 text-base text-[#171410]">
-                      <MapPin className="w-4 h-4 text-[#8C702B] shrink-0 mt-1" />
+                    <div className="flex items-start gap-2.5 text-base text-[#24103B]">
+                      <MapPin className="w-4 h-4 text-[#6D28D9] shrink-0 mt-1" />
                       <div>
                         <span>{addressFull}</span>
-                        <span dir="ltr" className="block text-xs text-[#8C702B] font-medium mt-1">
+                        <span dir="ltr" className="block text-xs text-[#6D28D9] font-medium mt-1">
                           {BUSINESS_INFO.plusCode}
                         </span>
                       </div>
@@ -280,66 +281,65 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8C702B] mb-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6D28D9] mb-2">
                       {copy.socialLabel}
                     </p>
-                    <SocialLinks theme="ivory" showLabels />
+                    <SocialLinks theme="white" showLabels />
                   </div>
                 </div>
 
                 <div className="pt-2">
                   <a
-                    href={defaultWhatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 bg-[#171410] text-[#F5F2EB] text-xs sm:text-sm font-semibold tracking-wide hover:bg-[#8C702B] transition-colors"
+                    href={`tel:${BUSINESS_INFO.phoneTel}`}
+                    className="btn-luxury-purple inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wide"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#DCC477]" />
-                    <span>{copy.finalCtaWhatsapp}</span>
+                    <Phone className="w-4 h-4 text-[#E5C76B]" />
+                    <span>{copy.callUsBtn}</span>
                   </a>
                 </div>
-              </Reveal>
-
-              <Reveal
-                delay={0.08}
-                className="p-7 bg-[#080808] text-[#F5F2EB] border border-[#DCC477]/35 space-y-4"
-              >
-                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#DCC477]">
-                  <Building2 className="w-4 h-4" />
-                  <span>{copy.corporateBannerKicker}</span>
                 </div>
-                <h3 className="font-display text-2xl text-[#F5F2EB]">
-                  {copy.corporateBannerTitle}
-                </h3>
-                <p className="text-sm text-[#F5F2EB]/75 leading-relaxed">
-                  {copy.corporateBannerText}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('corporate')}
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#DCC477] hover:text-[#F3E5B9]"
-                >
-                  <span>{copy.corporateBannerCta}</span>
-                  <ArrowIcon className="w-3.5 h-3.5" />
-                </button>
-              </Reveal>
+              </ScrollDepth3D>
 
-              <Reveal delay={0.12} className="bg-[#EFE8DA] border border-[#C7B795]/55">
-                <div className="p-4 flex items-center justify-between border-b border-[#C7B795]/45">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#171410]">
+              <ScrollDepth3D depth="subtle">
+                <div className="p-7 bg-[#280F47] text-white border border-[#D4AF37]/40 space-y-4">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#E5C76B]">
+                    <Building2 className="w-4 h-4" />
+                    <span>{copy.corporateBannerKicker}</span>
+                  </div>
+                  <h3 className="font-display text-2xl text-white">
+                    {copy.corporateBannerTitle}
+                  </h3>
+                  <p className="text-sm text-[#E4DAF5] leading-relaxed">
+                    {copy.corporateBannerText}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('corporate')}
+                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E5C76B] hover:text-white"
+                  >
+                    <span>{copy.corporateBannerCta}</span>
+                    <ArrowIcon className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </ScrollDepth3D>
+
+              <ScrollDepth3D depth="subtle">
+                <div className="bg-white border border-[#DFD2EE] shadow-[0_12px_32px_rgba(30,10,54,0.06)]">
+                <div className="p-4 flex items-center justify-between border-b border-[#DDD0F0]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#24103B]">
                     {copy.mapTitle}
                   </span>
                   <a
                     href={BUSINESS_INFO.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8C702B] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6D28D9] hover:underline"
                   >
                     <span>{copy.openInMaps}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
-                <div className="aspect-[16/11] w-full bg-[#E5DBC7]">
+                <div className="aspect-[16/11] w-full bg-[#EFE8FA]">
                   <iframe
                     title={copy.mapTitle}
                     src={BUSINESS_INFO.googleMapsEmbedUrl}
@@ -348,29 +348,30 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     className="w-full h-full border-0"
                   />
                 </div>
-              </Reveal>
+                </div>
+              </ScrollDepth3D>
             </div>
 
-            <Reveal delay={0.1} className="lg:col-span-7">
-              <div className="bg-[#EFE8DA] border border-[#C7B795]/55 p-6 sm:p-10">
-                <h2 className="font-display text-3xl sm:text-4xl text-[#171410]">
+            <ScrollDepth3D depth="subtle" className="lg:col-span-7">
+              <div className="bg-white border border-[#DFD2EE] shadow-[0_18px_50px_rgba(30,10,54,0.07)] p-6 sm:p-10">
+                <h2 className="font-display text-3xl sm:text-4xl text-[#24103B]">
                   {copy.contactFormTitle}
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-[#4B4337]">
+                <p className="mt-2 text-sm sm:text-base text-[#4D3866]">
                   {copy.contactFormSubtitle}
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-semibold text-[#171410] mb-2">
+                      <label className="block text-xs font-semibold text-[#24103B] mb-2">
                         {pickLang(lang, 'Nom complet *', 'Full Name *', 'الاسم الكامل *')}
                       </label>
                       <input
                         type="text"
                         value={form.fullName}
                         onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] focus:border-[#6D28D9] focus:outline-none"
                       />
                       {errors.fullName && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.fullName}</p>
@@ -378,7 +379,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#171410] mb-2">
+                      <label className="block text-xs font-semibold text-[#24103B] mb-2">
                         {pickLang(
                           lang,
                           'Numéro de téléphone *',
@@ -392,7 +393,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="06 00 00 00 00"
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] focus:border-[#6D28D9] focus:outline-none"
                       />
                       {errors.phone && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.phone}</p>
@@ -400,7 +401,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#171410] mb-2">
+                      <label className="block text-xs font-semibold text-[#24103B] mb-2">
                         {pickLang(
                           lang,
                           'Adresse e-mail (optionnel)',
@@ -413,7 +414,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         dir="ltr"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] focus:border-[#6D28D9] focus:outline-none"
                       />
                       {errors.email && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.email}</p>
@@ -421,7 +422,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#171410] mb-2">
+                      <label className="block text-xs font-semibold text-[#24103B] mb-2">
                         {pickLang(
                           lang,
                           "Type d'événement ou de commande *",
@@ -432,7 +433,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                       <select
                         value={form.eventType}
                         onChange={(e) => setForm({ ...form, eventType: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] focus:border-[#6D28D9] focus:outline-none"
                       >
                         {eventOptions.map((opt) => (
                           <option key={opt} value={opt}>
@@ -443,7 +444,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#171410] mb-2">
+                      <label className="block text-xs font-semibold text-[#24103B] mb-2">
                         {pickLang(
                           lang,
                           'Date souhaitée *',
@@ -456,7 +457,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         dir="ltr"
                         value={form.desiredDate}
                         onChange={(e) => setForm({ ...form, desiredDate: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] focus:border-[#6D28D9] focus:outline-none"
                       />
                       {errors.desiredDate && (
                         <p className="mt-1.5 text-xs text-red-700">{errors.desiredDate}</p>
@@ -464,7 +465,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#171410] mb-2">
+                      <label className="block text-xs font-semibold text-[#24103B] mb-2">
                         {pickLang(
                           lang,
                           'Nombre de convives (optionnel)',
@@ -478,13 +479,13 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         dir="ltr"
                         value={form.guests}
                         onChange={(e) => setForm({ ...form, guests: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] tabular-nums focus:border-[#8C702B] focus:outline-none"
+                        className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] tabular-nums focus:border-[#6D28D9] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#171410] mb-2">
+                    <label className="block text-xs font-semibold text-[#24103B] mb-2">
                       {pickLang(
                         lang,
                         'Message complémentaire',
@@ -502,71 +503,71 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         'Specify your preferred dishes, reception venue, or any questions...',
                         'اذكروا الأطباق أو الحلويات المرغوبة، مكان الاستقبال أو أي تفاصيل أخرى...'
                       )}
-                      className="w-full px-4 py-3 bg-[#F7F2E8] border border-[#C7B795] text-base sm:text-sm text-[#171410] focus:border-[#8C702B] focus:outline-none"
+                      className="w-full px-4 py-3 bg-white border border-[#D4C3EE] text-base sm:text-sm text-[#24103B] focus:border-[#6D28D9] focus:outline-none"
                     />
                   </div>
 
                   <div className="pt-2 space-y-4">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#171410] text-[#F5F2EB] text-sm font-semibold tracking-wide hover:bg-[#8C702B] transition-colors w-full sm:w-auto"
+                      className="btn-luxury-purple inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold tracking-wide w-full sm:w-auto"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#DCC477]" />
+                      <Send className="w-4 h-4" />
                       <span>
                         {pickLang(
                           lang,
-                          'Envoyer la demande via WhatsApp',
-                          'Send Request via WhatsApp',
-                          'إرسال الطلب عبر واتساب'
+                          'Préparer ma demande',
+                          'Prepare My Request',
+                          'إعداد طلبي'
                         )}
                       </span>
                     </button>
 
-                    <p className="text-xs text-[#5A5144] leading-relaxed">
+                    <p className="text-xs text-[#4D3866] leading-relaxed">
                       {copy.submissionNotice}
                     </p>
                   </div>
 
                   {submittedSummary && (
-                    <div className="mt-6 p-5 bg-[#F7F2E8] border border-[#8C702B] space-y-4">
-                      <div className="flex items-center gap-2.5 text-sm font-semibold text-[#171410]">
-                        <CheckCircle2 className="w-4 h-4 text-[#8C702B] shrink-0" />
+                    <div className="mt-6 p-5 bg-white border border-[#6D28D9] space-y-4">
+                      <div className="flex items-center gap-2.5 text-sm font-semibold text-[#24103B]">
+                        <CheckCircle2 className="w-4 h-4 text-[#6D28D9] shrink-0" />
                         <span>
                           {pickLang(
                             lang,
-                            'Votre demande est prête pour WhatsApp :',
-                            'Your request is ready for WhatsApp:',
-                            'ملخص طلبكم جاهز للإرسال عبر واتساب:'
+                            'Votre récapitulatif de demande est prêt :',
+                            'Your request summary is ready:',
+                            'ملخص طلبكم جاهز:'
                           )}
                         </span>
                       </div>
-                      <pre className="whitespace-pre-wrap text-xs text-[#3C352B] font-body leading-relaxed bg-[#EFE8DA] p-4 border border-[#C7B795]/60">
+                      <pre className="whitespace-pre-wrap text-xs text-[#4D3866] font-body leading-relaxed bg-[#F7F3FD] p-4 border border-[#DDD0F0]">
                         {submittedSummary}
                       </pre>
                       <div className="flex flex-wrap gap-3">
-                        <a
-                          href={buildWhatsAppUrl(submittedSummary)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171410] text-[#F5F2EB] text-xs font-semibold hover:bg-[#8C702B] transition-colors"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5 text-[#DCC477]" />
-                          <span>{copy.openWhatsappNow}</span>
-                        </a>
                         <button
                           type="button"
                           onClick={handleCopy}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#171410]/40 text-[#171410] text-xs font-medium hover:border-[#171410] transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5B21B6] text-white text-xs font-semibold hover:bg-[#4C1D95] transition-colors"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span>{copied ? copy.copied : copy.copySummary}</span>
                         </button>
+                        <a
+                          href={`tel:${BUSINESS_INFO.phoneTel}`}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#5B21B6] bg-white text-[#5B21B6] text-xs font-semibold hover:bg-[#5B21B6] hover:text-white transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span dir="ltr" className="tabular-nums">
+                            {BUSINESS_INFO.phoneDisplay}
+                          </span>
+                        </a>
                       </div>
                     </div>
                   )}
                 </form>
               </div>
-            </Reveal>
+            </ScrollDepth3D>
           </div>
         </div>
       </section>

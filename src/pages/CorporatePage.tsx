@@ -1,11 +1,14 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { Building2, CheckCircle2, Copy, MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl } from '../config/businessInfo';
+import { Building2, CheckCircle2, Copy, Phone, Send } from 'lucide-react';
+import { BUSINESS_INFO } from '../config/businessInfo';
 import { CORPORATE_SECTORS, UI_COPY, pickLang } from '../data/content';
 import {
-  GoldRuleReveal,
+  FloatingLattice3D,
   LineReveal,
+  PurpleRuleReveal,
   Reveal,
+  ScrollDepth3D,
+  TiltCard3D,
 } from '../components/MotionPrimitives';
 import { Language } from '../types';
 
@@ -188,8 +191,6 @@ export function CorporatePage({ lang }: CorporatePageProps) {
     const summary = buildSummary();
     setSubmittedSummary(summary);
     setCopied(false);
-
-    window.open(buildWhatsAppUrl(summary), '_blank', 'noopener,noreferrer');
   };
 
   const handleCopy = async () => {
@@ -203,24 +204,25 @@ export function CorporatePage({ lang }: CorporatePageProps) {
   };
 
   return (
-    <div className="pt-24 lg:pt-28 bg-[#080808] text-[#F5F2EB]">
-      <section className="py-16 lg:py-24 border-b border-[#DCC477]/20 moroccan-lattice-dark">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-24 lg:pt-28 bg-[#1E0A36] text-white">
+      <section className="relative py-16 lg:py-24 border-b border-[#D4AF37]/25 overflow-hidden">
+        <FloatingLattice3D />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <Reveal immediate>
-              <div className="flex items-center gap-2.5 text-xs tracking-[0.22em] uppercase text-[#DCC477] font-medium mb-4">
+              <div className="flex items-center gap-2.5 text-xs tracking-[0.24em] uppercase text-[#E5C76B] font-medium mb-4">
                 <Building2 className="w-4 h-4" />
                 <span>{copy.corporatePageKicker}</span>
               </div>
             </Reveal>
             <LineReveal immediate delay={0.05}>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#F5F2EB] leading-tight [text-wrap:balance]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-white leading-tight [text-wrap:balance]">
                 {copy.corporatePageTitle}
               </h1>
             </LineReveal>
-            <GoldRuleReveal immediate delay={0.18} className="max-w-[180px] mt-6" />
+            <PurpleRuleReveal immediate tone="lavender" delay={0.18} className="max-w-[200px] mt-6" />
             <Reveal immediate delay={0.14}>
-              <p className="mt-6 text-base sm:text-lg text-[#F5F2EB]/80 leading-relaxed max-w-2xl">
+              <p className="mt-6 text-base sm:text-lg text-[#E4DAF5] leading-relaxed max-w-2xl">
                 {copy.corporatePageSubtitle}
               </p>
             </Reveal>
@@ -228,49 +230,51 @@ export function CorporatePage({ lang }: CorporatePageProps) {
         </div>
       </section>
 
-      <section className="bg-[#F7F2E8] text-[#171410] py-20 lg:py-24">
+      <section className="bg-[#FAF7F2] text-[#220E3A] py-20 lg:py-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl mb-14">
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#171410] [text-wrap:balance]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#220E3A] [text-wrap:balance]">
               {copy.corporateApproachTitle}
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#4B4337] leading-relaxed">
+            <PurpleRuleReveal tone="purple" className="max-w-[140px] mt-5" />
+            <p className="mt-5 text-base sm:text-lg text-[#4D3866] leading-relaxed">
               {copy.corporateApproachText}
             </p>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {CORPORATE_SECTORS.map((sector, idx) => (
-              <Reveal
-                key={sector.titleFr}
-                delay={idx * 0.06}
-                className="p-7 bg-[#EFE8DA] border border-[#C7B795]/50 hover:border-[#8C702B] transition-colors"
-              >
-                <span className="text-xs font-mono text-[#8C702B] tabular-nums">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-display text-2xl text-[#171410] mt-2">
-                  {pickLang(lang, sector.titleFr, sector.titleEn, sector.titleAr)}
-                </h3>
-                <p className="mt-3 text-sm text-[#4B4337] leading-relaxed">
-                  {pickLang(lang, sector.descFr, sector.descEn, sector.descAr)}
-                </p>
-              </Reveal>
+              <ScrollDepth3D key={sector.titleFr} depth="subtle" className="h-full">
+                <TiltCard3D maxTilt={5} glareTone="gold" className="h-full">
+                  <div className="h-full p-7 bg-white border border-[#DFD2EE] hover:border-[#D4AF37] shadow-[0_12px_32px_rgba(30,10,54,0.06)] transition-colors">
+                    <span className="text-xs font-mono text-[#D4AF37] font-semibold tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-display text-2xl text-[#220E3A] mt-2">
+                      {pickLang(lang, sector.titleFr, sector.titleEn, sector.titleAr)}
+                    </h3>
+                    <p className="mt-3 text-sm text-[#4D3866] leading-relaxed">
+                      {pickLang(lang, sector.descFr, sector.descEn, sector.descAr)}
+                    </p>
+                  </div>
+                </TiltCard3D>
+              </ScrollDepth3D>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#080808] text-[#F5F2EB] py-20 lg:py-28 border-t border-[#DCC477]/20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-[#1E0A36] text-white py-20 lg:py-28 border-t border-[#D4AF37]/25 overflow-hidden">
+        <FloatingLattice3D />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10">
-            <p className="text-xs tracking-[0.2em] uppercase text-[#DCC477] mb-3">
+            <p className="text-xs tracking-[0.22em] uppercase text-[#E5C76B] mb-3">
               {copy.corporatePageKicker}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#F5F2EB]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white">
               {copy.corporateFormTitle}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#F5F2EB]/75">
+            <p className="mt-3 text-sm sm:text-base text-[#E4DAF5]">
               {copy.corporateFormSubtitle}
             </p>
           </Reveal>
@@ -278,11 +282,11 @@ export function CorporatePage({ lang }: CorporatePageProps) {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="bg-[#11100D] border border-[#DCC477]/25 p-6 sm:p-10 space-y-6"
+            className="bg-[#2B104C]/95 border border-[#D4AF37]/35 shadow-[0_24px_60px_rgba(10,3,22,0.45)] p-6 sm:p-10 space-y-6"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                   {pickLang(
                     lang,
                     "Nom de l'entreprise *",
@@ -294,15 +298,15 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   type="text"
                   value={form.companyName}
                   onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
                 />
                 {errors.companyName && (
-                  <p className="mt-1.5 text-xs text-red-400">{errors.companyName}</p>
+                  <p className="mt-1.5 text-xs text-rose-300">{errors.companyName}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                   {pickLang(
                     lang,
                     'Nom du responsable *',
@@ -314,15 +318,15 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   type="text"
                   value={form.contactName}
                   onChange={(e) => setForm({ ...form, contactName: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
                 />
                 {errors.contactName && (
-                  <p className="mt-1.5 text-xs text-red-400">{errors.contactName}</p>
+                  <p className="mt-1.5 text-xs text-rose-300">{errors.contactName}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                   {pickLang(
                     lang,
                     'Numéro de téléphone *',
@@ -336,15 +340,15 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="06 00 00 00 00"
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
                 />
                 {errors.phone && (
-                  <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
+                  <p className="mt-1.5 text-xs text-rose-300">{errors.phone}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                   {pickLang(
                     lang,
                     'Adresse e-mail *',
@@ -358,15 +362,15 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="contact@entreprise.ma"
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
                 />
                 {errors.email && (
-                  <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
+                  <p className="mt-1.5 text-xs text-rose-300">{errors.email}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                   {pickLang(
                     lang,
                     'Type de prestation *',
@@ -377,7 +381,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                 <select
                   value={form.serviceType}
                   onChange={(e) => setForm({ ...form, serviceType: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                  className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
                 >
                   {serviceOptions.map((opt) => (
                     <option key={opt} value={opt}>
@@ -389,7 +393,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                  <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                     {pickLang(
                       lang,
                       'Nombre de repas *',
@@ -403,15 +407,15 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                     dir="ltr"
                     value={form.mealCount}
                     onChange={(e) => setForm({ ...form, mealCount: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] tabular-nums focus:border-[#DCC477] focus:outline-none"
+                    className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white tabular-nums focus:border-white focus:outline-none"
                   />
                   {errors.mealCount && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.mealCount}</p>
+                    <p className="mt-1.5 text-xs text-rose-300">{errors.mealCount}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+                  <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                     {pickLang(
                       lang,
                       'Fréquence souhaitée',
@@ -422,7 +426,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   <select
                     value={form.frequency}
                     onChange={(e) => setForm({ ...form, frequency: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                    className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
                   >
                     {frequencyOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -435,7 +439,7 @@ export function CorporatePage({ lang }: CorporatePageProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#F3E5B9] mb-2">
+              <label className="block text-xs font-medium text-[#E9DDFC] mb-2">
                 {pickLang(
                   lang,
                   'Message complémentaire',
@@ -453,65 +457,65 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   'Share delivery hours, dietary preferences, or site location...',
                   'تفاصيل التوصيل، الأوقات المفضلة، أو أي متطلبات خاصة...'
                 )}
-                className="w-full px-4 py-3 bg-[#080808] border border-[#DCC477]/30 text-base sm:text-sm text-[#F5F2EB] focus:border-[#DCC477] focus:outline-none"
+                className="w-full px-4 py-3 bg-[#280F47] border border-[#C4A7F5]/35 text-base sm:text-sm text-white focus:border-white focus:outline-none"
               />
             </div>
 
             <div className="pt-2 space-y-4">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#DCC477] text-[#080808] text-sm font-semibold tracking-wide hover:bg-[#F3E5B9] transition-colors w-full sm:w-auto"
+                className="btn-luxury-gold inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold tracking-wide w-full sm:w-auto"
               >
-                <MessageCircle className="w-4 h-4" />
+                <Send className="w-4 h-4" />
                 <span>
                   {pickLang(
                     lang,
-                    'Demander un devis professionnel',
-                    'Request a Corporate Quote',
-                    'طلب عرض سعر مهني'
+                    'Préparer la demande de devis',
+                    'Prepare Corporate Quote Request',
+                    'إعداد طلب عرض السعر المهني'
                   )}
                 </span>
               </button>
 
-              <p className="text-xs text-[#F5F2EB]/60 leading-relaxed">
+              <p className="text-xs text-[#E4DAF5]/75 leading-relaxed">
                 {copy.submissionNotice}
               </p>
             </div>
 
             {submittedSummary && (
-              <div className="mt-6 p-5 bg-[#080808] border border-[#DCC477]/50 space-y-4">
-                <div className="flex items-center gap-2.5 text-sm font-semibold text-[#DCC477]">
+              <div className="mt-6 p-5 bg-[#280F47] border border-[#C4A7F5]/60 space-y-4">
+                <div className="flex items-center gap-2.5 text-sm font-semibold text-[#D8C3FF]">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>
                     {pickLang(
                       lang,
-                      'Votre demande professionnelle est prête pour WhatsApp :',
-                      'Your corporate inquiry is ready for WhatsApp:',
-                      'ملخص طلبكم جاهز للإرسال عبر واتساب:'
+                      'Votre demande professionnelle est enregistrée :',
+                      'Your corporate inquiry summary is ready:',
+                      'ملخص طلبكم المهني جاهز:'
                     )}
                   </span>
                 </div>
-                <pre className="whitespace-pre-wrap text-xs text-[#F5F2EB]/85 font-body leading-relaxed bg-[#11100D] p-4 border border-[#DCC477]/20">
+                <pre className="whitespace-pre-wrap text-xs text-[#E4DAF5] font-body leading-relaxed bg-[#34155A] p-4 border border-[#C4A7F5]/25">
                   {submittedSummary}
                 </pre>
                 <div className="flex flex-wrap gap-3">
-                  <a
-                    href={buildWhatsAppUrl(submittedSummary)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#DCC477] text-[#080808] text-xs font-semibold hover:bg-[#F3E5B9] transition-colors"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>{copy.openWhatsappNow}</span>
-                  </a>
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#DCC477]/40 text-[#F5F2EB] text-xs font-medium hover:border-[#DCC477] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#280F47] text-xs font-semibold hover:bg-[#EFE8FF] transition-colors"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copied ? copy.copied : copy.copySummary}</span>
                   </button>
+                  <a
+                    href={`tel:${BUSINESS_INFO.phoneTel}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#C4A7F5]/55 text-white text-xs font-semibold hover:border-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#D8C3FF]" />
+                    <span dir="ltr" className="tabular-nums">
+                      {BUSINESS_INFO.phoneDisplay}
+                    </span>
+                  </a>
                 </div>
               </div>
             )}

@@ -2,15 +2,15 @@ import { Facebook, Instagram } from 'lucide-react';
 import { BUSINESS_INFO } from '../config/businessInfo';
 
 interface SocialLinksProps {
-  theme?: 'dark' | 'ivory';
+  theme?: 'purple' | 'white';
   showLabels?: boolean;
 }
 
-export function SocialLinks({ theme = 'dark', showLabels = false }: SocialLinksProps) {
+export function SocialLinks({ theme = 'purple', showLabels = false }: SocialLinksProps) {
   const buttonStyle =
-    theme === 'ivory'
-      ? 'border-[#C7B795] text-[#4B4337] hover:border-[#8C702B] hover:text-[#171410] bg-[#F7F2E8]'
-      : 'border-[#DCC477]/35 text-[#F3E5B9] hover:border-[#DCC477] hover:bg-[#DCC477] hover:text-[#080808] bg-[#11100D]/80';
+    theme === 'white'
+      ? 'border-[#DDD0F0] text-[#4D3866] hover:border-[#6D28D9] hover:text-[#24103B] bg-white'
+      : 'border-[#C4A7F5]/40 text-[#E9DDFC] hover:border-white hover:bg-white hover:text-[#280F47] bg-[#34155A]/80';
 
   return (
     <div className="flex flex-wrap items-center gap-3">
