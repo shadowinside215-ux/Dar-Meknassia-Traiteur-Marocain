@@ -1,6 +1,6 @@
 import { MediaAsset } from '../types';
 
-export const LOGO_ASSET_PATH = '/assets/media/dar-meknassia-logo.webp';
+export const LOGO_ASSET_PATH = '/assets/aistudio/Elegant_Gold_Arabic_Catering_Emblem_5373e730.png';
 export const HERO_RECEPTION_IMAGE_PATH = '/assets/media/hero/dar-meknassia-hero-poster.webp';
 export const HERO_RECEPTION_VIDEO_PATH = '/assets/media/hero/dar-meknassia-hero-reveal.mp4';
 
@@ -12,7 +12,7 @@ export const HERO_RECEPTION_VIDEO_PATH = '/assets/media/hero/dar-meknassia-hero-
 export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   logo: {
     id: 'logo',
-    filename: 'dar-meknassia-logo.webp',
+    filename: 'Elegant_Gold_Arabic_Catering_Emblem_5373e730.png',
     src: LOGO_ASSET_PATH,
     type: 'image',
     aspectRatio: '1:1',

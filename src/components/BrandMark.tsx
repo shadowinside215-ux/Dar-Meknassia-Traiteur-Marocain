@@ -32,21 +32,21 @@ export function BrandMark({
 
   if (variant === 'hero') {
     return (
-      <div className="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-black border-2 border-[#C4A7F5]/80 shadow-[0_0_50px_rgba(196,167,245,0.22)]">
+      <div className="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-[4px] overflow-hidden bg-black border border-[#D4AF37]/80 shadow-[0_0_50px_rgba(212,175,55,0.22)]">
         {!imgError && (
           <img
             src={MEDIA_ASSETS.logo.src}
             alt={brandName}
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover scale-[1.03]"
+            className="w-full h-full object-contain bg-black"
           />
         )}
       </div>
     );
   }
 
-  const circleSize =
+  const badgeSize =
     variant === 'footer'
       ? 'w-16 h-16 sm:w-20 sm:h-20'
       : 'w-11 h-11 sm:w-14 sm:h-14';
@@ -54,7 +54,7 @@ export function BrandMark({
   const content = (
     <span className="inline-flex items-center gap-2.5 sm:gap-3.5 text-start">
       <span
-        className={`relative rounded-full overflow-hidden bg-black border-2 border-[#C4A7F5]/80 shrink-0 flex items-center justify-center shadow-[0_0_24px_rgba(196,167,245,0.18)] ${circleSize}`}
+        className={`relative rounded-[4px] overflow-hidden bg-black border border-[#D4AF37]/75 shrink-0 flex items-center justify-center shadow-[0_6px_22px_rgba(0,0,0,0.45)] ${badgeSize}`}
       >
         {!imgError && (
           <img
@@ -62,7 +62,7 @@ export function BrandMark({
             alt={brandName}
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover scale-[1.03]"
+            className="w-full h-full object-contain bg-black"
           />
         )}
       </span>

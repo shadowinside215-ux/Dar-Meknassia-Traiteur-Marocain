@@ -284,12 +284,12 @@ export function CinematicHero({ lang, onNavigate }: CinematicHeroProps) {
         ref={contentRef}
         className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-24 text-center flex flex-col items-center will-change-transform"
       >
-        {/* Original Dar Meknassia Logo Crest */}
-        <div className="hero-logo-crest mb-5 inline-flex items-center justify-center w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full p-[2px] bg-gradient-to-br from-[#F7E7B4] via-[#D4AF37] to-[#8A641B] shadow-[0_14px_38px_rgba(0,0,0,0.52)]">
+        {/* Dar Meknassia Logo Crest */}
+        <div className="hero-logo-crest mb-5 inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] p-[1.5px] bg-gradient-to-br from-[#F7E7B4] via-[#D4AF37] to-[#8A641B] shadow-[0_14px_38px_rgba(0,0,0,0.6)]">
           <img
             src={LOGO_ASSET_PATH}
             alt="Dar Meknassia"
-            className="w-full h-full rounded-full object-cover"
+            className="w-full h-full rounded-[3px] object-contain bg-black"
           />
         </div>
 
