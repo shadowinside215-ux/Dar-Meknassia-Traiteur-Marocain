@@ -245,7 +245,7 @@ export function Navbar({
                   {copy.followUs}
                 </p>
 
-                <SocialLinks theme="purple" showLabels />
+                <SocialLinks theme="purple" showLabels lang={lang} />
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button

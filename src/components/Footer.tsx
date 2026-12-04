@@ -41,7 +41,7 @@ export function Footer({ lang, onNavigate }: FooterProps) {
               {copy.footerTagline}
             </p>
             <div className="pt-1">
-              <SocialLinks theme="purple" showLabels />
+              <SocialLinks theme="purple" showLabels lang={lang} />
             </div>
           </div>
 

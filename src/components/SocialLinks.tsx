@@ -1,13 +1,23 @@
 import { Facebook, Instagram } from 'lucide-react';
-import { BUSINESS_INFO, buildWhatsAppUrl } from '../config/businessInfo';
+import {
+  BUSINESS_INFO,
+  buildWhatsAppUrl,
+  getDefaultWhatsAppMessage,
+} from '../config/businessInfo';
+import { Language } from '../types';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface SocialLinksProps {
   theme?: 'purple' | 'white';
   showLabels?: boolean;
+  lang?: Language;
 }
 
-export function SocialLinks({ theme = 'purple', showLabels = false }: SocialLinksProps) {
+export function SocialLinks({
+  theme = 'purple',
+  showLabels = false,
+  lang = 'fr',
+}: SocialLinksProps) {
   const buttonStyle =
     theme === 'white'
       ? 'border-[#DDD0F0] text-[#4D3866] hover:border-[#6D28D9] hover:text-[#24103B] bg-white'
@@ -16,7 +26,7 @@ export function SocialLinks({ theme = 'purple', showLabels = false }: SocialLink
   return (
     <div className="flex flex-wrap items-center gap-3">
       <a
-        href={buildWhatsAppUrl()}
+        href={buildWhatsAppUrl(getDefaultWhatsAppMessage(lang))}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp — Traiteur Dar Meknassia"

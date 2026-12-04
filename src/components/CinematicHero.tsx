@@ -1,7 +1,7 @@
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { LOGO_ASSET_PATH, MEDIA_ASSETS } from '../config/mediaAssets';
 import { UI_COPY, pickLang } from '../data/content';
 import { Language, PageId } from '../types';
@@ -21,7 +21,6 @@ export function CinematicHero({ lang, onNavigate }: CinematicHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const scrollCueRef = useRef<HTMLDivElement>(null);
 
   const [isVisible, setIsVisible] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -190,16 +189,6 @@ export function CinematicHero({ lang, onNavigate }: CinematicHeroProps) {
         1.06
       );
 
-      // 7. Scroll indicator appears
-      if (scrollCueRef.current) {
-        tl.fromTo(
-          scrollCueRef.current,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          1.26
-        );
-      }
-
       // Scroll-driven hero transition (scrubbed & smoothly reversible scrolling up/down)
       ScrollTrigger.create({
         trigger: section,
@@ -222,20 +211,6 @@ export function CinematicHero({ lang, onNavigate }: CinematicHeroProps) {
             start: 'top top',
             end: '82% top',
             scrub: 0.55,
-          },
-        });
-      }
-
-      if (scrollCueRef.current) {
-        gsap.to(scrollCueRef.current, {
-          opacity: 0,
-          y: -18,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: '28% top',
-            scrub: true,
           },
         });
       }
@@ -388,7 +363,17 @@ export function CinematicHero({ lang, onNavigate }: CinematicHeroProps) {
         <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 w-full sm:w-auto">
           <button
             type="button"
-            onClick={() => onNavigate('services')}
+            onClick={() => {
+              const servicesSection = document.getElementById('services-3d-section');
+              if (servicesSection) {
+                servicesSection.scrollIntoView({
+                  behavior: reducedMotion ? 'auto' : 'smooth',
+                  block: 'start',
+                });
+              } else {
+                onNavigate('services');
+              }
+            }}
             className="hero-cta-btn btn-luxury-gold inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold tracking-wide whitespace-nowrap w-full sm:w-auto"
           >
             <span>{copy.heroPrimaryCta}</span>
@@ -403,30 +388,6 @@ export function CinematicHero({ lang, onNavigate }: CinematicHeroProps) {
             <span>{copy.heroSecondaryCta}</span>
           </button>
         </div>
-      </div>
-
-      {/* Elegant Animated Scroll Indicator */}
-      <div
-        ref={scrollCueRef}
-        className="absolute bottom-6 sm:bottom-8 inset-x-0 z-10 flex flex-col items-center gap-2"
-      >
-        <button
-          type="button"
-          onClick={() => {
-            const nextSection = sectionRef.current?.nextElementSibling;
-            nextSection?.scrollIntoView({
-              behavior: reducedMotion ? 'auto' : 'smooth',
-            });
-          }}
-          aria-label={pickLang(lang, 'Découvrir la suite', 'Scroll down', 'التمرير للأسفل')}
-          className="group flex flex-col items-center gap-2 text-[#F7E7B4]/90 hover:text-white transition-colors"
-        >
-          <span className="text-[10px] tracking-[0.3em] uppercase font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-            {pickLang(lang, 'Découvrir', 'Discover', 'اكتشفوا')}
-          </span>
-          <span className="block w-px h-7 bg-gradient-to-b from-[#F7E7B4] to-transparent" />
-          <ChevronDown className="w-4 h-4 animate-gold-float -mt-2" />
-        </button>
       </div>
     </section>
   );

@@ -7,7 +7,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CorporatePage } from './pages/CorporatePage';
@@ -89,7 +88,6 @@ export default function App() {
       </main>
 
       <Footer lang={lang} onNavigate={handleNavigate} />
-      <WhatsAppFloatingButton lang={lang} />
     </div>
   );
 }

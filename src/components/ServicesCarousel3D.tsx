@@ -401,6 +401,7 @@ export function ServicesCarousel3D({ lang, onNavigate }: ServicesCarousel3DProps
 
   return (
     <section
+      id="services-3d-section"
       ref={sectionRef}
       tabIndex={0}
       onKeyDown={handleKeyDown}

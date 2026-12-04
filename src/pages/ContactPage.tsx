@@ -291,7 +291,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#6D28D9] mb-2">
                       {copy.socialLabel}
                     </p>
-                    <SocialLinks theme="white" showLabels />
+                    <SocialLinks theme="white" showLabels lang={lang} />
                   </div>
                 </div>
 
