@@ -8,6 +8,7 @@ export const BUSINESS_INFO = {
   phoneDisplay: '06 03 24 76 26',
   phonePlain: '0603247626',
   phoneTel: '+212603247626',
+  whatsappNumber: '212603247626',
   instagramUrl:
     'https://www.instagram.com/dar.meknassia?utm_source=ig_web_button_share_sheet&psln=ZDNlZDc0MzIxNw==',
   facebookUrl: 'https://web.facebook.com/profile.php?id=61575703202556',
@@ -21,3 +22,34 @@ export const BUSINESS_INFO = {
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=Traiteur%20Dar%20Meknassia%2C%20Sala%20Al%20Jadida%2011100%2C%20Morocco&t=&z=17&ie=UTF8&iwloc=B&output=embed',
 } as const;
+
+export function buildWhatsAppUrl(message?: string): string {
+  const base = `https://wa.me/${BUSINESS_INFO.whatsappNumber}`;
+  const trimmed = message?.trim();
+  if (!trimmed) return base;
+  return `${base}?text=${encodeURIComponent(trimmed)}`;
+}
+
+export function getDefaultWhatsAppMessage(lang: 'fr' | 'en' | 'ar'): string {
+  if (lang === 'ar') {
+    return 'السلام عليكم دار مكناسية، أرغب في تقديم طلب أو الحصول على عرض سعر للتموين.';
+  }
+  if (lang === 'en') {
+    return 'Hello Dar Meknassia, I would like to place an order or request a catering quote.';
+  }
+  return 'Bonjour Dar Meknassia, je souhaite passer une commande ou demander un devis.';
+}
+
+export function getServiceWhatsAppMessage(
+  lang: 'fr' | 'en' | 'ar',
+  serviceTitle: string
+): string {
+  if (lang === 'ar') {
+    return `السلام عليكم دار مكناسية، أرغب في الطلب أو الحصول على عرض سعر لخدمة: ${serviceTitle}.`;
+  }
+  if (lang === 'en') {
+    return `Hello Dar Meknassia, I would like to order or request a quote for: ${serviceTitle}.`;
+  }
+  return `Bonjour Dar Meknassia, je souhaite commander ou demander un devis pour : ${serviceTitle}.`;
+}
+

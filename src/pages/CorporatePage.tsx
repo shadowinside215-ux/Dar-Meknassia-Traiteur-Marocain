@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Building2, CheckCircle2, Copy, Phone, Send } from 'lucide-react';
-import { BUSINESS_INFO } from '../config/businessInfo';
+import { BUSINESS_INFO, buildWhatsAppUrl } from '../config/businessInfo';
 import { CORPORATE_SECTORS, UI_COPY, pickLang } from '../data/content';
 import {
   FloatingLattice3D,
@@ -10,6 +10,7 @@ import {
   ScrollDepth3D,
   TiltCard3D,
 } from '../components/MotionPrimitives';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { Language } from '../types';
 
 interface CorporatePageProps {
@@ -140,12 +141,12 @@ export function CorporatePage({ lang }: CorporatePageProps) {
     if (lang === 'ar') {
       return [
         'طلب عرض سعر مهني — دار مكناسية',
-        `الشركة / المؤسسة: ${form.companyName.trim()}`,
-        `اسم المسؤول: ${form.contactName.trim()}`,
-        `الهاتف: ${form.phone.trim()}`,
-        `البريد الإلكتروني: ${form.email.trim()}`,
+        form.companyName.trim() ? `الشركة / المؤسسة: ${form.companyName.trim()}` : '',
+        form.contactName.trim() ? `اسم المسؤول: ${form.contactName.trim()}` : '',
+        form.phone.trim() ? `الهاتف: ${form.phone.trim()}` : '',
+        form.email.trim() ? `البريد الإلكتروني: ${form.email.trim()}` : '',
         `نوع الخدمة: ${form.serviceType}`,
-        `عدد الوجبات: ${form.mealCount.trim()}`,
+        form.mealCount.trim() ? `عدد الوجبات: ${form.mealCount.trim()}` : '',
         `التكرار المطلوب: ${form.frequency}`,
         form.message.trim() ? `رسالة إضافية: ${form.message.trim()}` : '',
       ]
@@ -156,12 +157,12 @@ export function CorporatePage({ lang }: CorporatePageProps) {
     if (lang === 'en') {
       return [
         'Corporate Quotation Request — Dar Meknassia Catering',
-        `Company: ${form.companyName.trim()}`,
-        `Contact Person: ${form.contactName.trim()}`,
-        `Phone: ${form.phone.trim()}`,
-        `Email: ${form.email.trim()}`,
+        form.companyName.trim() ? `Company: ${form.companyName.trim()}` : '',
+        form.contactName.trim() ? `Contact Person: ${form.contactName.trim()}` : '',
+        form.phone.trim() ? `Phone: ${form.phone.trim()}` : '',
+        form.email.trim() ? `Email: ${form.email.trim()}` : '',
         `Service Type: ${form.serviceType}`,
-        `Number of Meals: ${form.mealCount.trim()}`,
+        form.mealCount.trim() ? `Number of Meals: ${form.mealCount.trim()}` : '',
         `Frequency: ${form.frequency}`,
         form.message.trim() ? `Additional Message: ${form.message.trim()}` : '',
       ]
@@ -171,18 +172,20 @@ export function CorporatePage({ lang }: CorporatePageProps) {
 
     return [
       'Demande de devis professionnel — Traiteur Dar Meknassia',
-      `Entreprise : ${form.companyName.trim()}`,
-      `Responsable : ${form.contactName.trim()}`,
-      `Téléphone : ${form.phone.trim()}`,
-      `E-mail : ${form.email.trim()}`,
+      form.companyName.trim() ? `Entreprise : ${form.companyName.trim()}` : '',
+      form.contactName.trim() ? `Responsable : ${form.contactName.trim()}` : '',
+      form.phone.trim() ? `Téléphone : ${form.phone.trim()}` : '',
+      form.email.trim() ? `E-mail : ${form.email.trim()}` : '',
       `Type de prestation : ${form.serviceType}`,
-      `Nombre de repas souhaités : ${form.mealCount.trim()}`,
+      form.mealCount.trim() ? `Nombre de repas souhaités : ${form.mealCount.trim()}` : '',
       `Fréquence souhaitée : ${form.frequency}`,
       form.message.trim() ? `Message complémentaire : ${form.message.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
   };
+
+  const liveWhatsAppHref = buildWhatsAppUrl(buildSummary());
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -462,20 +465,39 @@ export function CorporatePage({ lang }: CorporatePageProps) {
             </div>
 
             <div className="pt-2 space-y-4">
-              <button
-                type="submit"
-                className="btn-luxury-gold inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold tracking-wide w-full sm:w-auto"
-              >
-                <Send className="w-4 h-4" />
-                <span>
-                  {pickLang(
-                    lang,
-                    'Préparer la demande de devis',
-                    'Prepare Corporate Quote Request',
-                    'إعداد طلب عرض السعر المهني'
-                  )}
-                </span>
-              </button>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+                <a
+                  href={liveWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#187A42] hover:bg-[#146436] text-white border border-[#D4AF37]/65 text-sm font-semibold tracking-wide transition-colors w-full sm:w-auto"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>
+                    {pickLang(
+                      lang,
+                      'Commander sur WhatsApp',
+                      'Order via WhatsApp',
+                      'إرسال الطلب عبر واتساب'
+                    )}
+                  </span>
+                </a>
+
+                <button
+                  type="submit"
+                  className="btn-luxury-gold inline-flex items-center justify-center gap-3 px-7 py-4 text-sm font-semibold tracking-wide w-full sm:w-auto"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>
+                    {pickLang(
+                      lang,
+                      'Préparer la demande de devis',
+                      'Prepare Corporate Quote Request',
+                      'إعداد طلب عرض السعر المهني'
+                    )}
+                  </span>
+                </button>
+              </div>
 
               <p className="text-xs text-[#E4DAF5]/75 leading-relaxed">
                 {copy.submissionNotice}
@@ -499,6 +521,22 @@ export function CorporatePage({ lang }: CorporatePageProps) {
                   {submittedSummary}
                 </pre>
                 <div className="flex flex-wrap gap-3">
+                  <a
+                    href={buildWhatsAppUrl(submittedSummary)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#187A42] text-white text-xs font-semibold hover:bg-[#146436] transition-colors"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {pickLang(
+                        lang,
+                        'Envoyer sur WhatsApp',
+                        'Send on WhatsApp',
+                        'إرسال عبر واتساب'
+                      )}
+                    </span>
+                  </a>
                   <button
                     type="button"
                     onClick={handleCopy}

@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Phone } from 'lucide-react';
-import { BUSINESS_INFO } from '../config/businessInfo';
+import {
+  BUSINESS_INFO,
+  buildWhatsAppUrl,
+  getServiceWhatsAppMessage,
+} from '../config/businessInfo';
 import { EVENT_SERVICES, UI_COPY, pickLang } from '../data/content';
 import {
   FloatingLattice3D,
@@ -10,6 +14,7 @@ import {
   ScrollDepth3D,
   TiltCard3D,
 } from '../components/MotionPrimitives';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { Language, PageId, ServiceSlug } from '../types';
 
 interface ServicesPageProps {
@@ -114,11 +119,33 @@ export function ServicesPage({ lang, focusedSlug, onNavigate }: ServicesPageProp
                     </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                    <a
+                      href={buildWhatsAppUrl(
+                        getServiceWhatsAppMessage(
+                          lang,
+                          pickLang(lang, service.titleFr, service.titleEn, service.titleAr)
+                        )
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#187A42] hover:bg-[#146436] text-white border border-[#D4AF37]/60 text-xs sm:text-sm font-semibold tracking-wide transition-colors w-full sm:w-auto"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                      <span>
+                        {pickLang(
+                          lang,
+                          'Commander sur WhatsApp',
+                          'Order on WhatsApp',
+                          'اطلبوا عبر واتساب'
+                        )}
+                      </span>
+                    </a>
+
                     <button
                       type="button"
                       onClick={() => onNavigate('contact')}
-                      className="btn-luxury-purple inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wide w-full sm:w-auto"
+                      className="btn-luxury-purple inline-flex items-center justify-center gap-2.5 px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-wide w-full sm:w-auto"
                     >
                       <span>{copy.heroSecondaryCta}</span>
                       <ArrowIcon className="w-4 h-4" />

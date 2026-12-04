@@ -10,7 +10,11 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { BUSINESS_INFO } from '../config/businessInfo';
+import {
+  BUSINESS_INFO,
+  buildWhatsAppUrl,
+  getDefaultWhatsAppMessage,
+} from '../config/businessInfo';
 import { UI_COPY, pickLang } from '../data/content';
 import {
   FloatingLattice3D,
@@ -20,6 +24,7 @@ import {
   ScrollDepth3D,
 } from '../components/MotionPrimitives';
 import { SocialLinks } from '../components/SocialLinks';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { Language, PageId } from '../types';
 
 interface ContactPageProps {
@@ -140,11 +145,11 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
     if (lang === 'ar') {
       return [
         'طلب عرض سعر / تواصل — دار مكناسية',
-        `الاسم الكامل: ${form.fullName.trim()}`,
-        `رقم الهاتف: ${form.phone.trim()}`,
+        form.fullName.trim() ? `الاسم الكامل: ${form.fullName.trim()}` : '',
+        form.phone.trim() ? `رقم الهاتف: ${form.phone.trim()}` : '',
         form.email.trim() ? `البريد الإلكتروني: ${form.email.trim()}` : '',
         `نوع المناسبة أو الطلب: ${form.eventType}`,
-        `التاريخ المطلوب: ${form.desiredDate}`,
+        form.desiredDate ? `التاريخ المطلوب: ${form.desiredDate}` : '',
         form.guests.trim() ? `عدد الضيوف التقريبي: ${form.guests.trim()}` : '',
         form.message.trim() ? `تفاصيل إضافية: ${form.message.trim()}` : '',
       ]
@@ -155,11 +160,11 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
     if (lang === 'en') {
       return [
         'Quotation Request — Dar Meknassia Catering',
-        `Full Name: ${form.fullName.trim()}`,
-        `Phone: ${form.phone.trim()}`,
+        form.fullName.trim() ? `Full Name: ${form.fullName.trim()}` : '',
+        form.phone.trim() ? `Phone: ${form.phone.trim()}` : '',
         form.email.trim() ? `Email: ${form.email.trim()}` : '',
         `Event or Order Type: ${form.eventType}`,
-        `Desired Date: ${form.desiredDate}`,
+        form.desiredDate ? `Desired Date: ${form.desiredDate}` : '',
         form.guests.trim() ? `Number of Guests: ${form.guests.trim()}` : '',
         form.message.trim() ? `Message: ${form.message.trim()}` : '',
       ]
@@ -169,17 +174,19 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
 
     return [
       'Demande de devis — Traiteur Dar Meknassia',
-      `Nom complet : ${form.fullName.trim()}`,
-      `Téléphone : ${form.phone.trim()}`,
+      form.fullName.trim() ? `Nom complet : ${form.fullName.trim()}` : '',
+      form.phone.trim() ? `Téléphone : ${form.phone.trim()}` : '',
       form.email.trim() ? `E-mail : ${form.email.trim()}` : '',
       `Type d'événement ou de commande : ${form.eventType}`,
-      `Date souhaitée : ${form.desiredDate}`,
+      form.desiredDate ? `Date souhaitée : ${form.desiredDate}` : '',
       form.guests.trim() ? `Nombre de convives : ${form.guests.trim()}` : '',
       form.message.trim() ? `Message : ${form.message.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
   };
+
+  const liveWhatsAppHref = buildWhatsAppUrl(buildSummary());
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -288,7 +295,24 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 space-y-3">
+                  <a
+                    href={buildWhatsAppUrl(getDefaultWhatsAppMessage(lang))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 bg-[#187A42] hover:bg-[#146436] text-white border border-[#D4AF37]/60 text-xs sm:text-sm font-semibold tracking-wide transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>
+                      {pickLang(
+                        lang,
+                        'Commander sur WhatsApp',
+                        'Order on WhatsApp',
+                        'اطلبوا عبر واتساب'
+                      )}
+                    </span>
+                  </a>
+
                   <a
                     href={`tel:${BUSINESS_INFO.phoneTel}`}
                     className="btn-luxury-purple inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wide"
@@ -508,20 +532,39 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                   </div>
 
                   <div className="pt-2 space-y-4">
-                    <button
-                      type="submit"
-                      className="btn-luxury-purple inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold tracking-wide w-full sm:w-auto"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>
-                        {pickLang(
-                          lang,
-                          'Préparer ma demande',
-                          'Prepare My Request',
-                          'إعداد طلبي'
-                        )}
-                      </span>
-                    </button>
+                    <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+                      <a
+                        href={liveWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#187A42] hover:bg-[#146436] text-white border border-[#D4AF37]/65 text-sm font-semibold tracking-wide transition-colors w-full sm:w-auto"
+                      >
+                        <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                        <span>
+                          {pickLang(
+                            lang,
+                            'Commander sur WhatsApp',
+                            'Order via WhatsApp',
+                            'إرسال الطلب عبر واتساب'
+                          )}
+                        </span>
+                      </a>
+
+                      <button
+                        type="submit"
+                        className="btn-luxury-purple inline-flex items-center justify-center gap-3 px-7 py-4 text-sm font-semibold tracking-wide w-full sm:w-auto"
+                      >
+                        <Send className="w-4 h-4" />
+                        <span>
+                          {pickLang(
+                            lang,
+                            'Préparer ma demande',
+                            'Prepare My Request',
+                            'إعداد طلبي'
+                          )}
+                        </span>
+                      </button>
+                    </div>
 
                     <p className="text-xs text-[#4D3866] leading-relaxed">
                       {copy.submissionNotice}
@@ -545,6 +588,22 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                         {submittedSummary}
                       </pre>
                       <div className="flex flex-wrap gap-3">
+                        <a
+                          href={buildWhatsAppUrl(submittedSummary)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#187A42] text-white text-xs font-semibold hover:bg-[#146436] transition-colors"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>
+                            {pickLang(
+                              lang,
+                              'Envoyer sur WhatsApp',
+                              'Send on WhatsApp',
+                              'إرسال عبر واتساب'
+                            )}
+                          </span>
+                        </a>
                         <button
                           type="button"
                           onClick={handleCopy}

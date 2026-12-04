@@ -411,19 +411,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     captionAr:
       'صينية مرآة ذهبية مزخرفة تضم كعكات الشوكولاتة بطبقات متعددة، تارتليت الغاناش بالبندق، مربعات جوز الهند والشوكولاتة، قباب التوت الأحمر اللامعة، قباب الليمون وورود الشوكولاتة بالحليب.',
   },
-  {
-    id: 'work-19',
-    assetKey: 'work19',
-    titleFr: 'Pièce Montée de Fiançailles à Trois Étages',
-    titleEn: 'Three-Tier Pearl & Sugar-Petal Engagement Cake',
-    titleAr: 'كعكة خطوبة فاخرة بثلاثة طوابق',
-    captionFr:
-      'Gâteau cérémonial blanc nacré à trois étages orné de pétales en sucre, perles blanches, initiales dorées et alliances au sommet, présenté avec le coffret personnalisé Dar Meknassia Traiteur.',
-    captionEn:
-      'Elegant three-tier ivory celebration cake adorned with delicate white sugar petals, edible pearls, gold initials, and a golden wedding-rings topper, styled beside the custom Dar Meknassia Traiteur box.',
-    captionAr:
-      'كعكة احتفالية بيضاء بثلاثة طوابق مزينة ببتلات السكر الرقيقة ولآلئ اللؤلؤ البيضاء وحروف ذهبية وخواتم الزفاف في القمة، مع علبة مناديل مخصصة تحمل شعار دار مكناسية للتموين.',
-  },
 ];
 
 export const WHY_CHOOSE_ITEMS = [
@@ -633,7 +620,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     galleryKicker: 'Nos réalisations',
     galleryTitle: 'Nos réalisations',
     gallerySubtitle:
-      'Découvrez en images nos réceptions, tables d’honneur, pastillas royales, méchouis, buffets salés, sushis, mignardises et pièces montées signés Dar Meknassia.',
+      'Découvrez en images nos réceptions, tables d’honneur, pastillas royales, méchouis, buffets salés, sushis et mignardises signés Dar Meknassia.',
     galleryEmptyTitle: 'Nouvelles réalisations en préparation',
     galleryEmptyText:
       'Nos prochaines réalisations photographiques seront bientôt publiées ici.',
@@ -688,7 +675,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     contactFormSubtitle:
       'Complétez le formulaire ci-dessous pour préparer votre demande personnalisée.',
     submissionNotice:
-      'Après validation, votre récapitulatif structuré s’affiche immédiatement pour être copié ou transmis par téléphone au 06 03 24 76 26.',
+      'Après validation, envoyez directement votre commande sur WhatsApp, copiez le récapitulatif ou appelez-nous au 06 03 24 76 26.',
     copySummary: 'Copier le récapitulatif',
     copied: 'Récapitulatif copié',
     footerTagline: "L'art de recevoir, la tradition de régaler.",
@@ -731,7 +718,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     galleryKicker: 'Portfolio · Dar Meknassia',
     galleryTitle: 'Our Work',
     gallerySubtitle:
-      'Explore our real event receptions, royal Moroccan pastillas, slow-roasted méchoui, savory cocktail buffets, sushi trays, gourmet mignardises, and tiered celebration cakes.',
+      'Explore our real event receptions, royal Moroccan pastillas, slow-roasted méchoui, savory cocktail buffets, sushi trays, and gourmet mignardises.',
     galleryEmptyTitle: 'New Creations Coming Soon',
     galleryEmptyText:
       'Our latest reception tables, ceremonial dishes, and pastry creations will appear here soon.',
@@ -785,7 +772,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     contactFormTitle: 'Send a Quotation Request',
     contactFormSubtitle: 'Complete the form below to prepare your personalized inquiry.',
     submissionNotice:
-      'Upon submission, your structured inquiry summary appears immediately so you can copy it or call us directly at 06 03 24 76 26.',
+      'Upon submission, send your order directly on WhatsApp, copy the summary, or call us at 06 03 24 76 26.',
     copySummary: 'Copy Summary',
     copied: 'Summary Copied',
     footerTagline: 'The art of hosting, the tradition of delighting.',
@@ -828,7 +815,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     galleryKicker: 'توقيع دار مكناسية',
     galleryTitle: 'أعمالنا',
     gallerySubtitle:
-      'اكتشفوا في الصور نماذج حقيقية من موائد الاستقبال، البسطيلة الملكية، المشوي، بوفيه المملحات، السوشي، الحلويات العصرية وكعكات الخطوبة من إنجاز دار مكناسية.',
+      'اكتشفوا في الصور نماذج حقيقية من موائد الاستقبال، البسطيلة الملكية، المشوي، بوفيه المملحات، السوشي والحلويات العصرية من إنجاز دار مكناسية.',
     galleryEmptyTitle: 'أعمال جديدة قيد الإعداد',
     galleryEmptyText:
       'سيتم إضافة صور جديدة لأحدث حفلاتنا وتجهيزاتنا قريباً.',
@@ -882,7 +869,7 @@ export const UI_COPY: Record<Language, CopyBundle> = {
     contactFormTitle: 'إرسال طلب عرض سعر',
     contactFormSubtitle: 'املأوا الاستمارة التالية لإعداد طلبكم بشكل واضح ومفصل.',
     submissionNotice:
-      'عند تأكيد الطلب، يظهر ملخص طلبكم الكامل مباشرة لنسخه أو التواصل معنا هاتفياً على الرقم 06 03 24 76 26.',
+      'عند تأكيد الطلب، يمكنكم إرساله مباشرة عبر واتساب، أو نسخ الملخص، أو الاتصال بنا على الرقم 06 03 24 76 26.',
     copySummary: 'نسخ ملخص الطلب',
     copied: 'تم النسخ',
     footerTagline: 'فن الضيافة، وأصالة المذاق.',

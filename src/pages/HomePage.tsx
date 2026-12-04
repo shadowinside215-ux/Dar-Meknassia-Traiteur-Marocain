@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Expand, Phone } from 'lucide-react';
-import { BUSINESS_INFO } from '../config/businessInfo';
+import {
+  BUSINESS_INFO,
+  buildWhatsAppUrl,
+  getDefaultWhatsAppMessage,
+} from '../config/businessInfo';
 import {
   GALLERY_ITEMS,
   UI_COPY,
@@ -23,6 +27,7 @@ import {
   TiltCard3D,
 } from '../components/MotionPrimitives';
 import { VideoShowcase } from '../components/VideoShowcase';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { Language, PageId, ServiceSlug } from '../types';
 
 interface HomePageProps {
@@ -302,6 +307,23 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 {copy.finalCtaText}
               </p>
               <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-4 w-full sm:w-auto">
+                <a
+                  href={buildWhatsAppUrl(getDefaultWhatsAppMessage(lang))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#187A42] hover:bg-[#146436] text-white border border-[#D4AF37]/65 text-sm font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>
+                    {pickLang(
+                      lang,
+                      'Commander sur WhatsApp',
+                      'Order on WhatsApp',
+                      'اطلبوا عبر واتساب'
+                    )}
+                  </span>
+                </a>
+
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}

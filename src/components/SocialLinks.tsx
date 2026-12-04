@@ -1,5 +1,6 @@
 import { Facebook, Instagram } from 'lucide-react';
-import { BUSINESS_INFO } from '../config/businessInfo';
+import { BUSINESS_INFO, buildWhatsAppUrl } from '../config/businessInfo';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface SocialLinksProps {
   theme?: 'purple' | 'white';
@@ -14,6 +15,19 @@ export function SocialLinks({ theme = 'purple', showLabels = false }: SocialLink
 
   return (
     <div className="flex flex-wrap items-center gap-3">
+      <a
+        href={buildWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp — Traiteur Dar Meknassia"
+        className={`inline-flex items-center justify-center gap-2 border transition-colors ${buttonStyle} ${
+          showLabels ? 'px-3.5 py-2 text-xs font-medium' : 'w-10 h-10'
+        }`}
+      >
+        <WhatsAppIcon className="w-4 h-4 shrink-0" />
+        {showLabels && <span>WhatsApp</span>}
+      </a>
+
       <a
         href={BUSINESS_INFO.instagramUrl}
         target="_blank"
@@ -42,3 +56,4 @@ export function SocialLinks({ theme = 'purple', showLabels = false }: SocialLink
     </div>
   );
 }
+
